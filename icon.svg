@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- 하모닉스 앱 아이콘 원본(v158): 음표 + 소리 물결. PNG 는 이 파일에서 뽑는다 --><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c5cf5"/><stop offset="1" stop-color="#27237e"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f4a62a"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<g transform="translate(-14 0)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="30"><path d="M314 214a62 62 0 0 1 0 104"/><path d="M362 168a124 124 0 0 1 0 196" opacity=".5"/></g>
+<g fill="url(#gd)"><ellipse rx="72" ry="54" transform="translate(190 356) rotate(-22)"/><rect x="226" y="108" width="36" height="252" rx="10"/></g></g>
+</svg>

@@ -89,6 +89,41 @@ export default async function songTest(){
       ok('음마다 센트를 돌려준다(높음 +·낮음 −)',smPitchReport([{mf:60.3},{mf:61.8}],0).items.map(x=>Math.round(x.dev)).join()==='30,-20');
       $('smpitch').checked=true; SM.pitchRep=smPitchReport([{mf:60.4},{mf:62.0},{mf:64.0}],.2); smPitchRender(); ok('옵션을 켜면 점검 결과가 화면에 뜬다',!$('smpitchrep').hidden&&/음정 점검/.test($('smpitchrep').textContent));
       $('smpitch').checked=false; smPitchRender(); ok('옵션을 끄면 숨긴다',$('smpitchrep').hidden); }
+    /* v159 합성 허밍 세트 — 학교종이 12음을 여러 방식으로 부른다(W2 음정 보정 · W3 카운트인·짧은 음 · W4 빠른 YIN · W5 비터비 음표 나누기) */
+    { const MEL=[[67,1],[67,1],[69,1],[69,1],[67,1],[67,1],[64,2],[67,1],[67,1],[64,1],[64,1],[62,3]], want=MEL.map(x=>x[0]).join();
+      const syn=o=>{ o=Object.assign({off:0,vibC:7,gap:null,glide:0,oct:false,jit:.05,lead:.6,att:.03,rel:.05,floor:0,cons:0,blip:false},o); const spb=60/96, sr=44100, n0=Math.ceil((o.lead+15*spb+.6)*sr);
+        const b=new AudioBuffer({length:n0,sampleRate:sr,numberOfChannels:1}), d=b.getChannelData(0); let t=o.lead, sd=7, pf=null; const rnd=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; };
+        MEL.forEach(([m,bt],k)=>{ const f0=440*Math.pow(2,(m-69+o.off)/12), dur=o.gap==null?bt*spb*.9:bt*spb-o.gap, st=Math.floor((t+(o.jit?(rnd()-.5)*o.jit:0))*sr), n=Math.floor(dur*sr), fs=o.glide&&pf&&Math.abs(pf/f0-1)>.01?pf:f0, gs=o.oct&&k===4?Math.floor(dur*.4*sr):-1; let ph=0;
+          for(let i=0;i<n;i++){ const tt=i/sr, e0=Math.min(1,tt/o.att)*Math.min(1,Math.max(0,dur-tt)/o.rel), env=o.floor?o.floor+(1-o.floor)*e0:e0, fb=o.glide&&tt<o.glide?fs*Math.pow(f0/fs,tt/o.glide):f0;
+            ph+=2*Math.PI*fb*Math.pow(2,o.vibC/1200*Math.sin(2*Math.PI*5.5*tt))/sr; const s=i>=gs&&i<gs+.06*sr?.3*Math.sin(2*ph)+.1*Math.sin(4*ph):.25*Math.sin(ph)+.12*Math.sin(2*ph)+.06*Math.sin(3*ph);
+            if(st+i<n0)d[st+i]+=env*s+(rnd()-.5)*.01+(o.cons&&tt<.015?(rnd()-.5)*o.cons:0); }
+          pf=f0; t+=bt*spb; });
+        if(o.blip){ let ph=0; const st=Math.floor(.4*sr); for(let i=0;i<.35*sr;i++){ const tt=i/sr; ph+=2*Math.PI*220/sr; d[st+i]+=Math.min(1,tt/.03)*Math.min(1,(.35-tt)/.05)*.25*Math.sin(ph); } }
+        return {b,lead:o.lead}; };
+      const keepSeg=SM.seg, run=async(o,seg)=>{ SM.seg=seg||'hmm'; const s=syn(o); SM.metro=true; SM.bpm=SM.recBpm=96; SM.sttText=''; SM.snap=true; await smFromBuffer(s.b,s.lead,false); return SM.notes.map(n=>n.m).join(); };
+      try{
+        // W2: 0.18반음 높게 · ±60센트 비브라토 — 옛 길(문턱)로도 12음, 음정 보정 0.18±0.05
+        const r2=await run({off:.18,vibC:60},'old'), off2=smSegment(smPitchTrack(syn({off:.18,vibC:60}).b).fr).off;
+        ok('W2 비브라토 ±60센트·0.18반음 높게: 옛 길도 12음 정답',r2===want,r2); ok('W2 음정 보정이 0.18±0.05',Math.abs(off2-.18)<=.05,off2);
+        // W3: 카운트인 동안 낸 소리는 버린다 · 짧은 스쿱은 이웃에 흡수
+        const r3=await run({off:.1,lead:.6+4*.625,blip:true}); ok('W3 카운트인 중 소리는 음표가 안 된다',r3===want,r3);
+        { const sg=[{s:0,e:.6,mf:64},{s:.6,e:.7,mf:65.5},{s:.7,e:1.6,mf:67}]; sg.off=0; const a=smAbsorb(sg,.625); ok('W3 0.1초짜리 사이 음은 긴 음 쪽으로 흡수된다',a.length===2&&Math.abs(a[1].s-.6)<1e-9&&a[1].mf===67,a);
+          const sg2=[{s:0,e:.6,mf:60},{s:.6,e:.7,mf:65},{s:.7,e:1.6,mf:70}]; sg2.off=0; ok('W3 이웃과 2반음 넘게 떨어지면 흡수하지 않는다',smAbsorb(sg2,.625).length===3); }
+        // W4: 노래 만들기 전용 YIN 은 공용 yinPitch 와 같은 답
+        { const s=syn({off:.18,vibC:30}).b, x=s.getChannelData(0); let same=0, tot=0; for(let p=0;p+4096<=x.length;p+=2205){ const w=new Float32Array(1024); for(let i=0;i<1024;i++)w[i]=x[p+i*4]; const a=yinPitch(w,11025,0), c=smYin(w,11025); tot++; if(a.f===c.f&&(a.prob||0)===(c.prob||0))same++; }
+          ok('W4 smYin 이 yinPitch 와 프레임마다 같은 답',same===tot&&tot>50,same+'/'+tot);
+          const A=smPitchTrack(s), B=await smPitchTrackAsync(s,()=>{}); ok('W4 나눠 재기(양보)도 결과가 같다',A.fr.length===B.fr.length&&A.fr.every((q,i)=>q.f===B.fr[i].f)); }
+        // W5: 비터비 음표 나누기 — 모두 12음 정답
+        for(const [nm,o] of [['비브라토 ±100센트',{vibC:100}],['레가토 반복음(끊김 20ms)',{gap:.02,att:.012,rel:.008,jit:0}],['부드럽게 이어 부른 반복음(소리 30%까지만 줄고 자음)',{gap:0,att:.012,rel:.008,jit:0,floor:.3,cons:.08}],['글라이드 80ms',{gap:.03,glide:.08,att:.02,rel:.02}],['옥타브 튐',{oct:true}],['0.3반음 낮게',{off:-.3}]]){
+          const r=await run(o); ok('W5 '+nm+': 12음 정답',r===want,r); }
+        ok('W5 옛 길은 ±100센트 비브라토에서 음이 쪼개진다(새 길이 필요한 근거)',(await run({vibC:100},'old'))!==want);
+        { const mk=a=>a.map((m,k)=>({t:k*.01,mf:m,sm:m,prob:.9,e:.2,e2:.2,hf:.1})); const g=smSegHmm(mk([...Array(30).fill(60),...Array(4).fill(72),...Array(30).fill(60)])); ok('W5 한 음 안의 4프레임 옥타브 튐은 한 음으로',g.length===1&&Math.round(g[0].mf)===60,g.map(x=>x.mf)); }
+        // B5: 분석이 실패하면 지난 노래의 빠르기가 그대로
+        { const bp=SM.bpm, sil=new AudioBuffer({length:44100,sampleRate:44100,numberOfChannels:1}); await smFromBuffer(sil,null,true,140); ok('B5 실패한 분석은 SM.bpm 을 바꾸지 않는다',SM.bpm===bp,[bp,SM.bpm]); }
+      }finally{ SM.seg=keepSeg; }
+      // B9: 예시로 해 보기는 지난 녹음의 곡선·음정 점검을 지운다
+      SM.curve=[{b:0,m:60}]; SM.pitchRep={score:50,items:[]}; $('smdemo').click(); ok('B9 예시를 넣으면 곡선·음정 점검이 비워진다',SM.curve.length===0&&SM.pitchRep===null);
+    }
   }finally{
     window.scheduleSave=realSave; S.raw=keepRaw; $('title').value=keepTitle; try{ reparse(); renderAll(); }catch(e){}
     Object.assign(SM,snap); if(keep===null)localStorage.removeItem('konti:smlast'); else localStorage.setItem('konti:smlast',keep);

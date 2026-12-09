@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#131A23">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=150">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=150">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=158">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=158">
 <link rel="manifest" href="manifest.json">
 <!-- v150: 링크 공유(카카오톡·메신저) 미리보기 — 새 아이콘. 주소 끝 ?v= 는 메신저가 예전 그림을 기억하지 않게 판마다 올린다 -->
 <meta property="og:type" content="website">
@@ -17,23 +17,23 @@
 <meta property="og:title" content="하모닉스 — 악보·건반·튜너·게임">
 <meta property="og:description" content="악보 사진을 연주로, 건반·튜너·메트로놈·드럼, 노래하는 새·폴짝 산책 게임까지">
 <meta property="og:url" content="https://gcode77.github.io/harmonix/">
-<meta property="og:image" content="https://gcode77.github.io/harmonix/icon-512.png?v=150">
+<meta property="og:image" content="https://gcode77.github.io/harmonix/icon-512.png?v=158">
 <meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://gcode77.github.io/harmonix/icon-512.png?v=150">
+<meta name="twitter:image" content="https://gcode77.github.io/harmonix/icon-512.png?v=158">
 <meta name="apple-mobile-web-app-title" content="하모닉스">
 <title>하모닉스 — 악보·건반·튜너·메트로놈</title>
 <style>
 :root{
   --ink:#10161E; --raise:#1B242F; --line:#3A4858; --paper:#F2EEE6;
-  --dim:#A9B5C2; --brass:#F0B95E; --ribbon:#A32E3E; --mint:#7FC8A9;
+  --dim:#A9B5C2; --brass:#F0B95E; --ribbon:#A32E3E; --ribbon-t:#FF8A94; --mint:#7FC8A9;
   --ui:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
   --mono:ui-monospace,SFMono-Regular,'SF Mono','JetBrains Mono',Menlo,Consolas,'D2Coding',monospace;
 }
 html[data-theme="light"]{
   color-scheme:light;
   --ink:#FBFAF7; --raise:#FFFFFF; --line:#CFC8B8; --paper:#1A1F26;
-  --dim:#525D69; --brass:#8A5D0E; --ribbon:#A32E3E; --mint:#2F7D5B;
+  --dim:#525D69; --brass:#8A5D0E; --ribbon:#A32E3E; --ribbon-t:#A32E3E; --mint:#2F7D5B;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
@@ -110,7 +110,7 @@ main{flex:1;padding:16px 8px;padding-bottom:calc(var(--footh,182px) + 18px);
    그 아래 건반에 '지금 어느 음'을 켜 둔다. */
 .origbar{position:absolute;top:0;bottom:0;border-radius:4px;pointer-events:none;opacity:0;transition:opacity .1s}
 .origbar.now{opacity:1;background:rgba(163,46,62,.26);box-shadow:inset 0 0 0 2px var(--ribbon)}
-.origsys .mno{position:absolute;left:3px;top:1px;font-size:9px;font-weight:800;color:var(--ribbon);
+.origsys .mno{position:absolute;left:3px;top:1px;font-size:9px;font-weight:800;color:var(--ribbon-t);
   background:rgba(255,255,255,.82);border-radius:3px;padding:0 3px;line-height:1.5;opacity:0}
 .origbar.now .mno{opacity:1}
 #pianowrap{display:none;padding:0 10px 4px}
@@ -154,7 +154,7 @@ nav .btn.nb.cta{background:var(--brass);color:var(--ink);border-color:var(--bras
 .mbox.on{fill-opacity:.085;stroke-opacity:.5}
 .nowbox{fill:var(--brass);opacity:0}
 .nowbox.on{opacity:.3}
-#chart text[data-cidx].now{fill:var(--ribbon);font-size:19px}
+#chart text[data-cidx].now{fill:var(--ribbon-t);font-size:19px}
 .meas{display:inline-flex;align-items:flex-end;border-left:2px solid var(--line);
   padding:0 0 0 10px;margin:0 10px 10px 0;border-radius:2px}
 .meas:first-child{border-left-color:var(--brass);opacity:1}
@@ -233,7 +233,7 @@ label.btn.wide{justify-content:center}
 .keys button{background:var(--ink);border:1px solid var(--line);color:var(--brass);border-radius:9px;
   padding:10px 13px;font-family:var(--mono);font-size:14px;font-weight:700;cursor:pointer}
 .callout{padding:10px 12px;border-radius:8px;font-size:12.5px;line-height:1.6;margin-bottom:12px}
-.callout.err{border:1px solid var(--ribbon);color:var(--ribbon)}
+.callout.err{border:1px solid var(--ribbon);color:var(--ribbon-t)}
 .callout.ok{border:1px dashed var(--mint);color:var(--mint)}
 .callout.work{color:var(--brass);display:flex;align-items:center;gap:9px}
 .spin{width:13px;height:13px;border:2px solid var(--brass);border-top-color:transparent;border-radius:50%;animation:spin .9s linear infinite}
@@ -276,6 +276,7 @@ label.btn{display:inline-flex;align-items:center}
 .thumb{position:relative;flex:0 0 auto;width:104px}
 .thumb img{width:100%;height:132px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);display:block;background:#fff}
 .thumb .n{position:absolute;left:5px;top:5px;background:var(--brass);color:var(--ink);font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px}
+.thumb .x::before{content:"";position:absolute;inset:-11px}
 .thumb .x{position:absolute;right:3px;top:3px;background:rgba(0,0,0,.65);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:13px;line-height:1;cursor:pointer}
 #camwrap{display:none;margin-top:12px}
 #cam{width:100%;border-radius:10px;border:1px solid var(--line);background:#000;display:block}
@@ -294,6 +295,8 @@ body.focus #focusout{display:block}
 .fontset span{font-family:var(--mono);font-size:12.5px;color:var(--dim);min-width:26px;text-align:center}
 #toast{position:fixed;bottom:132px;left:50%;transform:translateX(-50%);z-index:50;background:var(--brass);color:var(--ink);padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:600;max-width:90vw;text-align:center;display:none}
 #toast.show{display:block}
+#toast .tact{position:relative;margin-left:8px;background:var(--ink);color:var(--brass);border:0;border-radius:999px;padding:4px 12px;font:inherit;font-weight:800;cursor:pointer}
+#toast .tact::before{content:"";position:absolute;inset:-8px -6px}
 #workbar{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--brass);color:var(--ink);
   padding:8px 14px;font-size:12.5px;font-weight:700;display:none;align-items:center;gap:8px;
   cursor:pointer;border:none;width:100%;text-align:left;font-family:var(--ui)}
@@ -307,13 +310,13 @@ body.focus #focusout{display:block}
 #result.warn{border-color:var(--brass)}
 #result.err{border-color:var(--ribbon)}
 #result .rtitle{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;margin:0 34px 0 0}
-#result.ok .rtitle{color:var(--mint)} #result.warn .rtitle{color:var(--brass)} #result.err .rtitle{color:var(--ribbon)}
+#result.ok .rtitle{color:var(--mint)} #result.warn .rtitle{color:var(--brass)} #result.err .rtitle{color:var(--ribbon-t)}
 #result .rbody{margin-top:5px;opacity:.9}
 #result .rchips{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 6px}
 #result .rchip{background:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14px}
 #result .rchip b{font-size:15.5px;color:var(--paper)}
-#result .rchip.bad{border-color:var(--ribbon);color:var(--ribbon)}
-#result .rchip.bad b{color:var(--ribbon)}
+#result .rchip.bad{border-color:var(--ribbon);color:var(--ribbon-t)}
+#result .rchip.bad b{color:var(--ribbon-t)}
 #result .rchip.good{border-color:var(--mint);color:var(--mint)}
 #result .rlist{margin:4px 0 0;padding-left:18px;line-height:1.55}
 #result .rlist li{margin:2px 0}
@@ -576,7 +579,7 @@ html.hm body>:not(#home):not(#kb):not(#tn):not(#mt):not(#gm):not(#sm):not(#vb):n
 #tngtr .gh s.hit u{background:var(--brass);color:#10161E;transform:translateX(-50%) scale(1.2)}
 @keyframes tngshake{from{transform:translateX(-1px)}to{transform:translateX(1px)}}
 #tngnow{grid-column:1/-1;text-align:center;font-size:16px;font-weight:700;color:var(--dim);padding:6px 10px;height:62px;overflow:hidden;display:flex;align-items:center;justify-content:center;line-height:1.3;border-radius:12px;background:var(--raise);border:1px solid var(--line)}
-#tngnow b{color:var(--brass);font-size:20px}#tngnow.hit{border-color:var(--brass);color:var(--paper);background:rgba(240,185,94,.12)}#tngnow.far b{color:var(--ribbon)}#tngnow.good b{color:var(--mint)}
+#tngnow b{color:var(--brass);font-size:20px}#tngnow.hit{border-color:var(--brass);color:var(--paper);background:rgba(240,185,94,.12)}#tngnow.far b{color:var(--ribbon-t)}#tngnow.good b{color:var(--mint)}
 #tngcap{grid-column:1/-1;text-align:center;font-size:12px;color:var(--dim);margin-top:-2px}
 #tngtr.allok .gh{box-shadow:0 0 22px rgba(127,200,169,.7)}
 #tngtr .peg.tg{box-shadow:0 0 0 2px var(--brass) inset}
@@ -913,7 +916,7 @@ input:focus-visible,select:focus-visible{outline-offset:1px}
 <header class="noprint">
   <div class="row" style="align-items:baseline;margin-bottom:9px">
     <button class="btn homebtn" id="gohome" type="button" aria-label="첫 화면으로">⌂ 처음</button>
-    <span class="eyebrow" style="color:var(--ribbon)">하모닉스 v<span id="ver">?</span></span>
+    <span class="eyebrow" style="color:var(--ribbon-t)">하모닉스 v<span id="ver">?</span></span>
     <input id="title" value="예시 곡" aria-label="곡 제목">
     <button class="btn" id="theme">밝게</button>
   </div>
@@ -969,46 +972,24 @@ input:focus-visible,select:focus-visible{outline-offset:1px}
 </div></div>
 <div id="home">
   <div class="hbox">
-    <button class="hinst" id="hinst" type="button" aria-label="홈 화면에 추가해서 앱처럼 쓰기">📲 앱 설치</button><button class="hfs" id="hfs" type="button" aria-label="전체화면 자동으로 켜기/끄기" title="전체화면 자동">⛶</button><div class="hhead"><img class="hicon" src="icon-192.png" alt="" width="84" height="84"><div class="hlogo">하모닉스</div></div>
+    <button class="hinst" id="hinst" type="button" aria-label="홈 화면에 추가해서 앱처럼 쓰기">📲 앱 설치</button><button class="hfs" id="hfs" type="button" aria-label="전체화면 자동으로 켜기/끄기" title="전체화면 자동">⛶</button><div class="hhead"><img class="hicon" src="icon-192.png?v=158" alt="" width="84" height="84"><div class="hlogo">하모닉스</div></div>
     <div class="hcards">
       <h2 class="hgrp">악보 · 연주</h2>
-      <button class="hcard game" id="h-score" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gsc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset="1" stop-color="#e08a3c"/></linearGradient></defs><rect width="200" height="100" fill="url(#gsc1)"/><rect x="82" y="62" width="6" height="38" fill="#6b4120"/><rect x="112" y="62" width="6" height="38" fill="#6b4120"/><rect x="52" y="16" width="96" height="50" rx="3" fill="#fffdf6" stroke="#b9925a" stroke-width="2" transform="rotate(-3 100 41)"/><g transform="rotate(-3 100 41)"><line x1="60" x2="140" y1="30" y2="30" stroke="#8a7a60" stroke-width=".8"/><line x1="60" x2="140" y1="36" y2="36" stroke="#8a7a60" stroke-width=".8"/><line x1="60" x2="140" y1="42" y2="42" stroke="#8a7a60" stroke-width=".8"/><line x1="60" x2="140" y1="48" y2="48" stroke="#8a7a60" stroke-width=".8"/><line x1="60" x2="140" y1="54" y2="54" stroke="#8a7a60" stroke-width=".8"/><ellipse cx="74" cy="48" rx="4" ry="3" fill="#222" transform="rotate(-20 74 48)"/><line x1="77.6" y1="48" x2="77.6" y2="33" stroke="#222" stroke-width="1.3"/><ellipse cx="88" cy="42" rx="4" ry="3" fill="#222" transform="rotate(-20 88 42)"/><line x1="91.6" y1="42" x2="91.6" y2="27" stroke="#222" stroke-width="1.3"/><ellipse cx="102" cy="36" rx="4" ry="3" fill="#222" transform="rotate(-20 102 36)"/><line x1="105.6" y1="36" x2="105.6" y2="21" stroke="#222" stroke-width="1.3"/><ellipse cx="116" cy="45" rx="4" ry="3" fill="#222" transform="rotate(-20 116 45)"/><line x1="119.6" y1="45" x2="119.6" y2="30" stroke="#222" stroke-width="1.3"/><ellipse cx="130" cy="39" rx="4" ry="3" fill="#d0453b" transform="rotate(-20 130 39)"/><line x1="133.6" y1="39" x2="133.6" y2="24" stroke="#d0453b" stroke-width="1.3"/><text x="66" y="25" font-size="8" font-weight="900" fill="#d0453b">G</text><text x="104" y="25" font-size="8" font-weight="900" fill="#d0453b">D</text></g><rect x="150" y="56" width="36" height="26" rx="5" fill="#2b2b33"/><circle cx="168" cy="69" r="8" fill="#5a6b80" stroke="#ddd" stroke-width="2"/><circle cx="168" cy="69" r="3.5" fill="#9fc6ff"/><rect x="155" y="52" width="10" height="5" rx="1.5" fill="#2b2b33"/><path d="M30 19l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff"/><path d="M20 55l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff"/><path d="M184 25l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff"/></svg><span><b>악보 연주</b><br><small>악보 사진을 악보로 바꾸고 반주와 함께 연주해요</small></span></button>
-      <button class="hcard game" id="h-kb" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gsc2" cx=".5" cy=".2" r="1"><stop offset="0" stop-color="#7a4bff"/><stop offset="1" stop-color="#2a0f6b"/></radialGradient></defs><rect width="200" height="100" fill="url(#gsc2)"/><g transform="translate(0 46)"><rect x="6" y="0" width="188" height="50" rx="5" fill="#141414"/><rect x="10" y="5" width="16" height="44" rx="2" fill="#f7f3ea"/><rect x="27" y="5" width="16" height="44" rx="2" fill="#f7f3ea"/><rect x="44" y="5" width="16" height="44" rx="2" fill="#f7f3ea"/><rect x="61" y="5" width="16" height="44" rx="2" fill="#f7f3ea"/><rect x="78" y="5" width="16" height="44" rx="2" fill="#f7f3ea"/><rect x="95" y="5" width="16" height="44" rx="2" fill="#ffd23f"/><rect x="112" y="5" width="16" height="44" rx="2" fill="#f7f3ea"/><rect x="129" y="5" width="16" height="44" rx="2" fill="#f7f3ea"/><rect x="146" y="5" width="16" height="44" rx="2" fill="#f7f3ea"/><rect x="163" y="5" width="16" height="44" rx="2" fill="#f7f3ea"/><rect x="180" y="5" width="16" height="44" rx="2" fill="#f7f3ea"/><rect x="21" y="5" width="10" height="26" rx="1.5" fill="#1a1a1a"/><rect x="38" y="5" width="10" height="26" rx="1.5" fill="#1a1a1a"/><rect x="72" y="5" width="10" height="26" rx="1.5" fill="#1a1a1a"/><rect x="89" y="5" width="10" height="26" rx="1.5" fill="#1a1a1a"/><rect x="106" y="5" width="10" height="26" rx="1.5" fill="#1a1a1a"/><rect x="140" y="5" width="10" height="26" rx="1.5" fill="#1a1a1a"/><rect x="157" y="5" width="10" height="26" rx="1.5" fill="#1a1a1a"/><rect x="174" y="5" width="10" height="26" rx="1.5" fill="#1a1a1a"/></g><g fill="#ff7ad9"><text x="40" y="34" font-size="18">♪</text></g><g fill="#7fe3ff"><text x="120" y="30" font-size="16">♫</text></g><g fill="#ffd23f"><text x="96" y="40" font-size="14">♪</text></g><path d="M26 9l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff3a3"/><path d="M160 11l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff3a3"/><path d="M70 15l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff3a3"/><path d="M180 35l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff3a3"/></svg><span><b>건반 연주</b><br><small>건반을 직접 눌러 연주해요 피아노·바이올린·드럼 등</small></span></button>
+      <button class="hcard game" id="h-score" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg1" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#f9c05a"/><stop offset="1" stop-color="#d9702a"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg1)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="36" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M70 14h46l14 14v58H70z" fill="#fff8ec"/><path d="M116 14v14h14" fill="#f1dfbe"/><g stroke="#bfa985" stroke-width="1.1"><line x1="80" x2="122" y1="32" y2="32"/><line x1="80" x2="122" y1="37" y2="37"/><line x1="80" x2="122" y1="42" y2="42"/><line x1="80" x2="122" y1="47" y2="47"/><line x1="80" x2="122" y1="52" y2="52"/></g><ellipse cx="88" cy="47" rx="3.8" ry="2.9" fill="#1f2742" stroke="none" transform="rotate(-20 88 47)"/><line x1="91.4" y1="46.5" x2="91.4" y2="34" stroke="#1f2742" stroke-width="1.5"/><ellipse cx="99" cy="42" rx="3.8" ry="2.9" fill="#1f2742" stroke="none" transform="rotate(-20 99 42)"/><line x1="102.4" y1="41.5" x2="102.4" y2="29" stroke="#1f2742" stroke-width="1.5"/><ellipse cx="110" cy="37" rx="3.8" ry="2.9" fill="#ff6b5e" stroke="none" transform="rotate(-20 110 37)"/><line x1="113.4" y1="36.5" x2="113.4" y2="24" stroke="#ff6b5e" stroke-width="1.5"/><g stroke="none" fill="#e4d6bc"><rect x="80" y="62" width="40" height="4" rx="2"/><rect x="80" y="71" width="30" height="4" rx="2"/></g><circle cx="134" cy="74" r="12" fill="#ffcf4a"/><g stroke="none" fill="#1f2742"><rect x="127" y="70" width="14" height="10" rx="2"/><rect x="130.5" y="67.5" width="6" height="3" rx="1"/></g><circle cx="134" cy="75" r="3" fill="#ffcf4a" stroke="none"/></g></svg><span><b>악보 연주</b><br><small>악보 사진을 악보로 바꾸고 반주와 함께 연주해요</small></span></button>
+      <button class="hcard game" id="h-kb" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg2" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#a084fa"/><stop offset="1" stop-color="#5634c8"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg2)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="36" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="46" y="22" width="108" height="60" rx="8" fill="#1f2742"/><g stroke="none"><circle cx="56" cy="28.5" r="2.2" fill="#ffcf4a"/><circle cx="64" cy="28.5" r="2.2" fill="#8fe3ff"/><rect x="118" y="26.5" width="28" height="4" rx="2" fill="#3d4a70"/></g><rect x="52.00" y="35" width="13.71" height="41" rx="1.5" fill="#fff8ec" stroke-width="1.4"/><rect x="65.71" y="35" width="13.71" height="41" rx="1.5" fill="#fff8ec" stroke-width="1.4"/><rect x="79.43" y="35" width="13.71" height="41" rx="1.5" fill="#ffcf4a" stroke-width="1.4"/><rect x="93.14" y="35" width="13.71" height="41" rx="1.5" fill="#fff8ec" stroke-width="1.4"/><rect x="106.86" y="35" width="13.71" height="41" rx="1.5" fill="#fff8ec" stroke-width="1.4"/><rect x="120.57" y="35" width="13.71" height="41" rx="1.5" fill="#fff8ec" stroke-width="1.4"/><rect x="134.29" y="35" width="13.71" height="41" rx="1.5" fill="#fff8ec" stroke-width="1.4"/><rect x="61.71" y="35" width="8" height="24" rx="1.5" fill="#1f2742" stroke="none"/><rect x="75.43" y="35" width="8" height="24" rx="1.5" fill="#1f2742" stroke="none"/><rect x="102.86" y="35" width="8" height="24" rx="1.5" fill="#1f2742" stroke="none"/><rect x="116.57" y="35" width="8" height="24" rx="1.5" fill="#1f2742" stroke="none"/><rect x="130.29" y="35" width="8" height="24" rx="1.5" fill="#1f2742" stroke="none"/></g><g stroke="#1f2742" stroke-width="1.8"><ellipse cx="164" cy="40" rx="4.6" ry="3.5" fill="#fff" transform="rotate(-20 164 40)"/><path d="M168 39V24q6 3 7 10" fill="none"/></g></svg><span><b>건반 연주</b><br><small>건반을 직접 눌러 연주해요 피아노·바이올린·드럼 등</small></span></button>
       <h2 class="hgrp">연습 도구</h2>
-      <button class="hcard game" id="h-tn" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gsc3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ee0c2"/><stop offset="1" stop-color="#0a6b62"/></linearGradient></defs><rect width="200" height="100" fill="url(#gsc3)"/><path d="M40 82a60 60 0 0 1 120 0" fill="#0d3b38" stroke="#fff" stroke-width="3"/><path d="M88 26a60 60 0 0 1 24 0" stroke="#5dff8a" stroke-width="8" fill="none"/><line x1="100" y1="24" x2="100" y2="31" stroke="#fff" stroke-width="2" transform="rotate(-60 100 82)"/><line x1="100" y1="24" x2="100" y2="31" stroke="#fff" stroke-width="2" transform="rotate(-40 100 82)"/><line x1="100" y1="24" x2="100" y2="31" stroke="#fff" stroke-width="2" transform="rotate(-20 100 82)"/><line x1="100" y1="24" x2="100" y2="31" stroke="#fff" stroke-width="2" transform="rotate(0 100 82)"/><line x1="100" y1="24" x2="100" y2="31" stroke="#fff" stroke-width="2" transform="rotate(20 100 82)"/><line x1="100" y1="24" x2="100" y2="31" stroke="#fff" stroke-width="2" transform="rotate(40 100 82)"/><line x1="100" y1="24" x2="100" y2="31" stroke="#fff" stroke-width="2" transform="rotate(60 100 82)"/><line x1="100" y1="82" x2="104" y2="32" stroke="#ffd23f" stroke-width="3.5" stroke-linecap="round"/><circle cx="100" cy="82" r="6" fill="#ffd23f"/><text x="100" y="70" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">라 A</text><text x="166" y="30" font-size="16" fill="#5dff8a" font-weight="900">✓</text></svg><span><b>음 찾기 · 튜너</b><br><small>노래·악기 소리가 무슨 음인지 바로 알려 줘요</small></span></button>
-<button class="hcard game" id="h-tni" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gsc4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc066"/><stop offset="1" stop-color="#e0501e"/></linearGradient></defs><rect width="200" height="100" fill="url(#gsc4)"/><g transform="rotate(-35 100 55)"><rect x="96" y="2" width="8" height="58" fill="#3b2412"/><rect x="92" y="-6" width="16" height="12" rx="3" fill="#2a180b"/><path d="M100 54c-14 0-20 7-17 16 1 4-4 7-4 14 0 10 10 15 21 15s21-5 21-15c0-7-5-10-4-14 3-9-3-16-17-16z" fill="#c8742f" stroke="#5a2c0c" stroke-width="1.5"/><circle cx="100" cy="72" r="6" fill="#2a1508"/><line x1="97" x2="97" y1="-4" y2="92" stroke="#f3e6c8" stroke-width=".6"/><line x1="98.2" x2="98.2" y1="-4" y2="92" stroke="#f3e6c8" stroke-width=".6"/><line x1="99.4" x2="99.4" y1="-4" y2="92" stroke="#f3e6c8" stroke-width=".6"/><line x1="100.6" x2="100.6" y1="-4" y2="92" stroke="#f3e6c8" stroke-width=".6"/><line x1="101.8" x2="101.8" y1="-4" y2="92" stroke="#f3e6c8" stroke-width=".6"/><line x1="103" x2="103" y1="-4" y2="92" stroke="#f3e6c8" stroke-width=".6"/></g><g fill="#fff"><circle cx="40" cy="28" r="9" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M35 28l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none"/></g><text x="122" y="24" font-size="11" font-weight="900" fill="#fff">E A D G B E</text></svg><span><b>악기 튜닝</b><br><small>기타·베이스·우쿨렐레 바이올린·첼로 줄 맞추기</small></span></button>
-      <button class="hcard game" id="h-mt" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gsc5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bea7a"/><stop offset="1" stop-color="#1f7a33"/></linearGradient></defs><rect width="200" height="100" fill="url(#gsc5)"/><path d="M84 90L92 14h16l8 76z" fill="#6b4120" stroke="#3a2210" stroke-width="2"/><path d="M90 76h20" stroke="#ffd23f" stroke-width="2"/><line x1="100" y1="74" x2="124" y2="22" stroke="#e8e8e8" stroke-width="3"/><rect x="117" y="33" width="10" height="8" rx="2" fill="#ffd23f" transform="rotate(25 122 37)"/><path d="M128 22a54 54 0 0 1 8 18" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><path d="M134 18a60 60 0 0 1 9 22" stroke="#fff" stroke-width="1.5" fill="none" opacity=".45"/><circle cx="30" cy="88" r="5" fill="#ff6a5e"/><circle cx="44" cy="88" r="5" fill="#fff"/><circle cx="58" cy="88" r="5" fill="#fff"/><circle cx="72" cy="88" r="5" fill="#fff"/><text x="138" y="28" font-size="16" font-weight="900" fill="#fff">♩=90</text></svg><span><b>메트로놈</b><br><small>박자·쪼개기·탭 템포로 연습 박자를 맞춰요</small></span></button>
-      <button class="hcard game wide" id="h-dk" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gsc6" cx=".5" cy=".2" r="1"><stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#7a1020"/></radialGradient></defs><rect width="200" height="100" fill="url(#gsc6)"/><ellipse cx="40" cy="30" rx="26" ry="7" fill="#f0b84a" stroke="#7a4a10"/><ellipse cx="160" cy="26" rx="28" ry="7" fill="#f6cc5c" stroke="#7a4a10"/><g><ellipse cx="78" cy="46" rx="16" ry="6" fill="#f3efe4" stroke="#bbb" stroke-width="2"/><rect x="62" y="46" width="32" height="14" fill="#2b6f8a"/><ellipse cx="78" cy="60" rx="16" ry="6" fill="#1d4f63"/></g><g><ellipse cx="122" cy="46" rx="16" ry="6" fill="#f3efe4" stroke="#bbb" stroke-width="2"/><rect x="106" y="46" width="32" height="14" fill="#2b6f8a"/><ellipse cx="122" cy="60" rx="16" ry="6" fill="#1d4f63"/></g><circle cx="100" cy="82" r="26" fill="#2b2b2b" stroke="#c9975a" stroke-width="4"/><circle cx="100" cy="82" r="12" fill="#f3efe4"/><text x="100" y="86" text-anchor="middle" font-size="8" font-weight="900" fill="#1f6f80">KICK</text><ellipse cx="100" cy="58" rx="20" ry="6.5" fill="#fff" stroke="#bbb" stroke-width="2"/><path d="M20 55l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff3a3"/><path d="M184 53l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff3a3"/><path d="M100 9l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff3a3"/></svg><span><b>드럼 연주</b><br><small>실제 드럼 세트를 눌러 쳐요 · 비트 · 녹음</small></span></button>
+      <button class="hcard game" id="h-tn" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg3" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#45d1bb"/><stop offset="1" stop-color="#127a78"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg3)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="36" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="56" y="16" width="88" height="68" rx="14" fill="#1f2742"/><path d="M70 66A30 30 0 0 1 130 66" fill="none" stroke="#3d4a70" stroke-width="7"/><path d="M94.3 36.6A30 30 0 0 1 105.7 36.6" fill="none" stroke="#6ee7a0" stroke-width="7" stroke-linecap="butt"/><g stroke="#c8d0e4" stroke-width="1.6"><line x1="82.1" y1="59.5" x2="78.4" y2="58.1"/><line x1="86.6" y1="52.6" x2="83.7" y2="49.7"/><line x1="92.9" y1="48.4" x2="91.4" y2="44.7"/><line x1="100.0" y1="47.0" x2="100.0" y2="43.0"/><line x1="107.1" y1="48.4" x2="108.6" y2="44.7"/><line x1="113.4" y1="52.6" x2="116.3" y2="49.7"/><line x1="117.9" y1="59.5" x2="121.6" y2="58.1"/></g><line x1="100" y1="66" x2="102.6" y2="41.1" stroke="#ffcf4a" stroke-width="3.2"/><circle cx="100" cy="66" r="5" fill="#ffcf4a"/><circle cx="100" cy="25.5" r="3" fill="#6ee7a0" stroke="none"/><rect x="86" y="74" width="28" height="4.5" rx="2.2" fill="#3d4a70" stroke="none"/></g></svg><span><b>음 찾기 · 튜너</b><br><small>노래·악기 소리가 무슨 음인지 바로 알려 줘요</small></span></button>
+<button class="hcard game" id="h-tni" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg4" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ff9c80"/><stop offset="1" stop-color="#d94a36"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg4)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="26" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(10 8.6) scale(.9)"><rect x="93" y="6" width="14" height="12" rx="3" fill="#8d5a2b"/><g fill="#fff8ec" stroke-width="1.4"><circle cx="89.5" cy="9" r="2.2"/><circle cx="89.5" cy="15" r="2.2"/><circle cx="110.5" cy="9" r="2.2"/><circle cx="110.5" cy="15" r="2.2"/></g><rect x="96" y="17" width="8" height="22" fill="#8d5a2b"/><path d="M100 36C89 36 85 43 87 50C88 54 80 58 80 68C80 80 89 86 100 86C111 86 120 80 120 68C120 58 112 54 113 50C115 43 111 36 100 36Z" fill="#e3a25a"/><circle cx="100" cy="57" r="6.5" fill="#1f2742"/><rect x="90" y="72" width="20" height="4" rx="2" fill="#8d5a2b"/><g stroke="#fff8ec" stroke-width=".8"><line x1="98" y1="12" x2="98" y2="73"/><line x1="100" y1="12" x2="100" y2="73"/><line x1="102" y1="12" x2="102" y2="73"/></g></g><circle cx="140" cy="30" r="11" fill="#6ee7a0"/><path d="M134.5 30.5l4 4 7.5-8" fill="none" stroke-width="2.6"/></g></svg><span><b>악기 튜닝</b><br><small>기타·베이스·우쿨렐레 바이올린·첼로 줄 맞추기</small></span></button>
+      <button class="hcard game" id="h-mt" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg5" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#8399fa"/><stop offset="1" stop-color="#3a4cbf"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg5)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="36" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M80 81L91 14h18l11 67z" fill="#e3a25a"/><path d="M88 74L96 24h8l8 50z" fill="#fff8ec" stroke-width="1.6"/><g stroke="#bfa985" stroke-width="1.2"><line x1="97" x2="103" y1="34" y2="34"/><line x1="97" x2="103" y1="42" y2="42"/><line x1="97" x2="103" y1="50" y2="50"/><line x1="97" x2="103" y1="58" y2="58"/></g><line x1="100" y1="70" x2="117" y2="25" stroke-width="2.6"/><rect x="106" y="36.5" width="10" height="7" rx="2" fill="#ffcf4a" transform="rotate(21 111 40)"/><circle cx="100" cy="70" r="3" fill="#ffcf4a"/><rect x="72" y="80" width="56" height="7" rx="3" fill="#8d5a2b"/></g><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M124 22a40 40 0 0 1 7 14" opacity=".6"/><path d="M131 15a48 48 0 0 1 9 19" opacity=".32"/></g></svg><span><b>메트로놈</b><br><small>박자·쪼개기·탭 템포로 연습 박자를 맞춰요</small></span></button>
+      <button class="hcard game wide" id="h-dk" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg6" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#f66f84"/><stop offset="1" stop-color="#a92550"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg6)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="42" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M60 46V74A40 10 0 0 0 140 74V46Z" fill="#3b6fd8"/><g stroke="#fff8ec" stroke-width="2"><line x1="70" y1="52" x2="70" y2="78"/><line x1="85" y1="52" x2="85" y2="81"/><line x1="100" y1="52" x2="100" y2="81"/><line x1="115" y1="52" x2="115" y2="81"/><line x1="130" y1="52" x2="130" y2="78"/></g><path d="M60 72A40 10 0 0 0 140 72" fill="none" stroke="#c9d3e6" stroke-width="2.4"/><ellipse cx="100" cy="46" rx="40" ry="10" fill="#fff8ec"/></g><line x1="64" y1="12" x2="95" y2="41" stroke="#1f2742" stroke-width="6.4" stroke-linecap="round"/><line x1="64" y1="12" x2="95" y2="41" stroke="#f0c98e" stroke-width="3.4" stroke-linecap="round"/><line x1="136" y1="12" x2="105" y2="41" stroke="#1f2742" stroke-width="6.4" stroke-linecap="round"/><line x1="136" y1="12" x2="105" y2="41" stroke="#f0c98e" stroke-width="3.4" stroke-linecap="round"/></svg><span><b>드럼 연주</b><br><small>실제 드럼 세트를 눌러 쳐요 · 비트 · 녹음</small></span></button>
       <h2 class="hgrp">놀이 · 게임</h2>
-      <button class="hcard game wide" id="h-vb" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb4ff"/><stop offset="1" stop-color="#d6f0ff"/></linearGradient><linearGradient id="gpipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3c9a2a"/><stop offset=".45" stop-color="#9be36b"/><stop offset="1" stop-color="#2f7a1f"/></linearGradient></defs>
-<rect width="200" height="100" fill="url(#gsky)"/><circle cx="170" cy="18" r="11" fill="#fff3a3"/><circle cx="170" cy="18" r="16" fill="#fff3a3" opacity=".35"/>
-<g fill="#fff"><ellipse cx="40" cy="22" rx="16" ry="7"/><ellipse cx="52" cy="18" rx="11" ry="7"/><ellipse cx="120" cy="30" rx="14" ry="6"/><ellipse cx="131" cy="27" rx="9" ry="6"/></g>
-<rect x="128" y="-2" width="20" height="34" fill="url(#gpipe)"/><rect x="125" y="28" width="26" height="8" rx="2" fill="url(#gpipe)"/><rect x="128" y="66" width="20" height="40" fill="url(#gpipe)"/><rect x="125" y="62" width="26" height="8" rx="2" fill="url(#gpipe)"/>
-<rect x="128" y="42" width="20" height="13" rx="4" fill="#fff" stroke="#333" stroke-width="1.2"/><text x="138" y="52" text-anchor="middle" font-size="10" font-weight="900" fill="#222">솔</text>
-<rect x="0" y="88" width="200" height="12" fill="#6fbf4a"/><rect x="0" y="95" width="200" height="5" fill="#b5651d"/>
-<g transform="translate(78 50) rotate(-12)"><ellipse rx="15" ry="12" fill="#ffd23f" stroke="#5a3b00" stroke-width="1.8"/><ellipse cx="-5" cy="2" rx="8" ry="5" fill="#f4a62a" stroke="#5a3b00" stroke-width="1.4" transform="rotate(-25)"/><circle cx="6" cy="-4" r="4" fill="#fff" stroke="#5a3b00" stroke-width="1.2"/><circle cx="7" cy="-4" r="1.8" fill="#000"/><path d="M13 -1l9 3-9 4z" fill="#ff7a1a" stroke="#5a3b00" stroke-width="1"/></g>
-<g fill="#fff36b" stroke="#c98f00" stroke-width=".8"><text x="98" y="36" font-size="13">♪</text><text x="56" y="34" font-size="10">♫</text></g><g fill="#fff36b"><circle cx="58" cy="54" r="1.6"/><circle cx="52" cy="58" r="1.2"/><circle cx="47" cy="52" r="1"/></g></svg><span><b>노래하는 새</b><br><small>목소리 높이로 새를 날려 파이프 틈을 통과해요</small></span></button>
-      <button class="hcard game wide" id="h-wk" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gwk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ec1ff"/><stop offset="1" stop-color="#dff3ff"/></linearGradient></defs><rect width="200" height="100" fill="url(#gwk)"/><circle cx="168" cy="18" r="10" fill="#fff3a3"/><path d="M0 70q30-24 60-6t70-4 70 8v32H0z" fill="#9ad68a"/><rect y="78" width="200" height="22" fill="#63b04e"/><rect y="90" width="200" height="10" fill="#a8723a"/><g stroke="#33302a" stroke-width="1.6"><rect x="150" y="62" width="10" height="3" fill="#f3e3c0"/><path d="M146 78l2-14 6-4 8 4 4 14z" fill="#a3a9ae"/></g><g transform="translate(70 42)" stroke="#5a3b00" stroke-width="1.6" stroke-linecap="round"><path d="M-14 12q-8-6-6-14" fill="none"/><ellipse cx="0" cy="12" rx="16" ry="9" fill="#e8b66b"/><circle cx="16" cy="3" r="8" fill="#e8b66b"/><ellipse cx="24" cy="6" rx="5" ry="4" fill="#fff3d6"/><ellipse cx="11" cy="-3" rx="3" ry="6" fill="#a36b2b" transform="rotate(25 11 -3)"/><circle cx="19" cy="1" r="1.4" fill="#222"/><path d="M-8 20l-3 7M0 20l2 7M8 20l-1 7M13 20l4 6" fill="none" stroke="#8a5a1c" stroke-width="2.4"/></g><g font-size="11" font-weight="900" fill="#fff36b" stroke="#c98f00" stroke-width=".6"><text x="100" y="30">★</text><text x="112" y="24">★</text><text x="124" y="30">★</text></g><text x="40" y="30" font-size="11" fill="#ff5a8a">♪</text></svg><span><b>폴짝 산책</b><br><small>소리를 내면 강아지가 폴짝! 장애물을 넘어요</small></span></button>
-      <button class="hcard game wide" id="h-dg" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gstage" cx=".5" cy=".1" r=".9"><stop offset="0" stop-color="#ff7ad9"/><stop offset=".45" stop-color="#5a2a9a"/><stop offset="1" stop-color="#140c2a"/></radialGradient><linearGradient id="gshell" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a51d2d"/><stop offset=".5" stop-color="#ff5a5a"/><stop offset="1" stop-color="#7a0f1d"/></linearGradient><radialGradient id="gcym" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff2b0"/><stop offset=".6" stop-color="#f0b84a"/><stop offset="1" stop-color="#b9741d"/></radialGradient></defs>
-<rect width="200" height="100" fill="url(#gstage)"/><path d="M60 0L20 100h160L140 0z" fill="#fff" opacity=".07"/>
-<g fill="#fff"><circle cx="20" cy="18" r="1.3"/><circle cx="180" cy="26" r="1.6"/><circle cx="160" cy="10" r="1"/><circle cx="35" cy="40" r="1"/></g>
-<ellipse cx="148" cy="34" rx="24" ry="7" fill="url(#gcym)" stroke="#6a3c18" stroke-width="1"/><line x1="148" y1="40" x2="148" y2="100" stroke="#999" stroke-width="2"/>
-<ellipse cx="52" cy="42" rx="20" ry="5.5" fill="url(#gcym)" stroke="#6a3c18" stroke-width="1"/><line x1="52" y1="47" x2="52" y2="100" stroke="#999" stroke-width="2"/>
-<rect x="72" y="56" width="56" height="30" fill="url(#gshell)"/><ellipse cx="100" cy="86" rx="28" ry="8" fill="#7a0f1d"/><ellipse cx="100" cy="56" rx="28" ry="8" fill="#f3efe4" stroke="#ccc" stroke-width="2"/>
-<g fill="none" stroke-width="2.4"><ellipse cx="100" cy="56" rx="38" ry="12" stroke="#ffd23f" stroke-dasharray="5 4"/><ellipse cx="100" cy="56" rx="48" ry="16" stroke="#7fe3ff" opacity=".7"/></g>
-<g stroke="#e8c98a" stroke-width="3.4" stroke-linecap="round"><line x1="70" y1="20" x2="93" y2="50"/><line x1="132" y1="18" x2="108" y2="50"/></g>
-<text x="100" y="26" text-anchor="middle" font-size="13" font-weight="900" fill="#fff36b" stroke="#5a2a00" stroke-width=".8">완벽! +30</text><text x="172" y="66" font-size="16">🔥</text></svg><span><b>드럼 게임</b><br><small>줄어드는 링에 맞춰 드럼을 쳐요 · 22단계</small></span></button>
-      <button class="hcard game wide" id="h-gm" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gnight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1f5c"/><stop offset="1" stop-color="#4b2a8a"/></linearGradient></defs>
-<rect width="200" height="100" fill="url(#gnight)"/><g fill="#fff" opacity=".8"><circle cx="15" cy="12" r="1"/><circle cx="60" cy="8" r="1.3"/><circle cx="150" cy="15" r="1"/><circle cx="185" cy="35" r="1.2"/></g>
-<g stroke="rgba(255,255,255,.35)" stroke-width="1.2"><line x1="25" y1="0" x2="25" y2="70" stroke-dasharray="2 3"/><line x1="100" y1="0" x2="100" y2="70" stroke-dasharray="2 3"/></g>
-<rect x="18" y="12" width="20" height="26" rx="5" fill="#35d0e8" filter="drop-shadow(0 0 4px #35d0e8)"/><rect x="62" y="34" width="20" height="18" rx="5" fill="#ffd23f"/><rect x="104" y="4" width="20" height="30" rx="5" fill="#ff7ad9"/><rect x="146" y="26" width="20" height="22" rx="5" fill="#9be36b"/>
-<line x1="0" y1="66" x2="200" y2="66" stroke="#ffcf6b" stroke-width="2.5"/>
-<rect x="0" y="68" width="200" height="32" fill="#f7f3ea"/><g stroke="#b8b0a0" stroke-width="1"><line x1="22" y1="68" x2="22" y2="100"/><line x1="44" y1="68" x2="44" y2="100"/><line x1="66" y1="68" x2="66" y2="100"/><line x1="88" y1="68" x2="88" y2="100"/><line x1="110" y1="68" x2="110" y2="100"/><line x1="132" y1="68" x2="132" y2="100"/><line x1="154" y1="68" x2="154" y2="100"/><line x1="176" y1="68" x2="176" y2="100"/><line x1="198" y1="68" x2="198" y2="100"/></g>
-<g fill="#222"><rect x="16" y="68" width="12" height="18" rx="2"/><rect x="38" y="68" width="12" height="18" rx="2"/><rect x="82" y="68" width="12" height="18" rx="2"/><rect x="104" y="68" width="12" height="18" rx="2"/><rect x="126" y="68" width="12" height="18" rx="2"/><rect x="170" y="68" width="12" height="18" rx="2"/></g>
-<rect x="63" y="68" width="20" height="32" fill="#ffd23f" opacity=".6"/><g fill="#fff36b"><circle cx="72" cy="60" r="2"/><circle cx="64" cy="56" r="1.4"/><circle cx="81" cy="55" r="1.4"/></g><text x="176" y="20" font-size="13" fill="#ffd23f" font-weight="900">×2</text></svg><span><b>건반 게임</b><br><small>내려오는 블록을 맞춰 눌러요 · 100판</small></span></button>
+      <button class="hcard game wide" id="h-vb" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg7" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#6cc7f9"/><stop offset="1" stop-color="#2775cc"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg7)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="36" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M94 29c-2-6 4-9 6-4c2-5 8-3 5 3" fill="#ffd34d"/><line x1="90" y1="79" x2="90" y2="85"/><line x1="101" y1="79" x2="101" y2="85"/><circle cx="96" cy="54" r="26" fill="#ffd34d"/><ellipse cx="92" cy="63" rx="15" ry="11" fill="#fff1b8" stroke="none"/><ellipse cx="83" cy="55" rx="11" ry="8" fill="#f4a93a" transform="rotate(-20 83 55)"/><circle cx="106" cy="46" r="6" fill="#fff"/><circle cx="107.5" cy="46" r="2.8" fill="#1f2742" stroke="none"/><circle cx="105" cy="57" r="3" fill="#ff9a8a" opacity=".75" stroke="none"/><path d="M120 47L134 51L120 54Z" fill="#ff8a3d"/><path d="M120 56L131 60L119 61Z" fill="#ff8a3d"/></g><g stroke="#1f2742" stroke-width="1.8"><ellipse cx="144" cy="36" rx="4.6" ry="3.5" fill="#fff" transform="rotate(-20 144 36)"/><path d="M148 35V20q6 3 7 10" fill="none"/></g></svg><span><b>노래하는 새</b><br><small>목소리 높이로 새를 날려 파이프 틈을 통과해요</small></span></button>
+      <button class="hcard game wide" id="h-wk" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg8" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#afe063"/><stop offset="1" stop-color="#47963a"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg8)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="98" cy="88" rx="22" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M72 46q-10-6-8-17" fill="none" stroke-width="3.2"/><line x1="84" y1="57" x2="70" y2="66" stroke="#1f2742" stroke-width="7" stroke-linecap="round"/><line x1="84" y1="57" x2="70" y2="66" stroke="#f0b56a" stroke-width="3.6" stroke-linecap="round"/><line x1="79" y1="55" x2="64" y2="59" stroke="#1f2742" stroke-width="7" stroke-linecap="round"/><line x1="79" y1="55" x2="64" y2="59" stroke="#f0b56a" stroke-width="3.6" stroke-linecap="round"/><line x1="110" y1="57" x2="122" y2="67" stroke="#1f2742" stroke-width="7" stroke-linecap="round"/><line x1="110" y1="57" x2="122" y2="67" stroke="#f0b56a" stroke-width="3.6" stroke-linecap="round"/><line x1="104" y1="59" x2="114" y2="71" stroke="#1f2742" stroke-width="7" stroke-linecap="round"/><line x1="104" y1="59" x2="114" y2="71" stroke="#f0b56a" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="94" cy="50" rx="24" ry="13" fill="#f0b56a"/><circle cx="120" cy="38" r="13" fill="#f0b56a"/><ellipse cx="131" cy="42" rx="7" ry="5" fill="#fff8ec"/><circle cx="137" cy="40" r="2.4" fill="#1f2742" stroke="none"/><circle cx="122" cy="34" r="2" fill="#1f2742" stroke="none"/><path d="M112 28q-8 4-6 16q6-2 9-10z" fill="#a86a32"/><line x1="108" y1="44" x2="111" y2="51" stroke="#ff5d73" stroke-width="3"/></g><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"><line x1="38" y1="46" x2="52" y2="46"/><line x1="44" y1="55" x2="56" y2="55"/></g></svg><span><b>폴짝 산책</b><br><small>소리를 내면 강아지가 폴짝! 장애물을 넘어요</small></span></button>
+      <button class="hcard game wide" id="h-dg" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg9" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#e27ae9"/><stop offset="1" stop-color="#8530ae"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg9)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="91" rx="30" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="100" cy="52" r="36" fill="none" stroke="#ffcf4a" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="butt"/><circle cx="100" cy="52" r="25" fill="#fff8ec"/><circle cx="100" cy="52" r="13" fill="#ff6b8a" stroke-width="1.6"/><circle cx="100" cy="52" r="4" fill="#1f2742" stroke="none"/></g><line x1="150" y1="10" x2="116" y2="38" stroke="#1f2742" stroke-width="6.4" stroke-linecap="round"/><line x1="150" y1="10" x2="116" y2="38" stroke="#f0c98e" stroke-width="3.4" stroke-linecap="round"/></svg><span><b>드럼 게임</b><br><small>줄어드는 링에 맞춰 드럼을 쳐요 · 22단계</small></span></button>
+      <button class="hcard game wide" id="h-gm" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg10" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ff8fbe"/><stop offset="1" stop-color="#cc3b7c"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg10)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="36" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="71.33" y="32" width="11.33" height="22" rx="3" fill="#7ee8ff"/><rect x="102.00" y="10" width="11.33" height="24" rx="3" fill="#ffcf4a"/><rect x="117.33" y="38" width="11.33" height="14" rx="3" fill="#b8f28a"/><line x1="44" y1="59" x2="156" y2="59" stroke="#ffcf4a" stroke-width="2.4"/><rect x="50" y="62" width="100" height="24" rx="4" fill="#1f2742"/><rect x="54.00" y="65" width="15.33" height="18" rx="1.5" fill="#fff8ec" stroke-width="1.2"/><rect x="69.33" y="65" width="15.33" height="18" rx="1.5" fill="#7ee8ff" stroke-width="1.2"/><rect x="84.67" y="65" width="15.33" height="18" rx="1.5" fill="#fff8ec" stroke-width="1.2"/><rect x="100.00" y="65" width="15.33" height="18" rx="1.5" fill="#fff8ec" stroke-width="1.2"/><rect x="115.33" y="65" width="15.33" height="18" rx="1.5" fill="#fff8ec" stroke-width="1.2"/><rect x="130.67" y="65" width="15.33" height="18" rx="1.5" fill="#fff8ec" stroke-width="1.2"/><rect x="65.83" y="65" width="7" height="10" rx="1.2" fill="#1f2742" stroke="none"/><rect x="81.17" y="65" width="7" height="10" rx="1.2" fill="#1f2742" stroke="none"/><rect x="111.83" y="65" width="7" height="10" rx="1.2" fill="#1f2742" stroke="none"/><rect x="127.17" y="65" width="7" height="10" rx="1.2" fill="#1f2742" stroke="none"/></g></svg><span><b>건반 게임</b><br><small>내려오는 블록을 맞춰 눌러요 · 100판</small></span></button>
       <h2 class="hgrp">만들기</h2>
-      <button class="hcard game wide" id="h-ts" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gsc7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c49bff"/><stop offset="1" stop-color="#4a1fa0"/></linearGradient></defs><rect width="200" height="100" fill="url(#gsc7)"/><path d="M24 66v-8a26 26 0 0 1 52 0v8" stroke="#fff" stroke-width="5" fill="none"/><rect x="18" y="62" width="14" height="22" rx="5" fill="#ff7ad9"/><rect x="68" y="62" width="14" height="22" rx="5" fill="#ff7ad9"/><path d="M92 50 l4 -12 l4 24 l4 -30 l4 36 l4 -24 l4 18 l4 -12" stroke="#7fe3ff" stroke-width="2.5" fill="none"/><path d="M122 50h8" stroke="#fff" stroke-width="2"/><path d="M128 46l5 4-5 4" stroke="#fff" stroke-width="2" fill="none"/><g><line x1="140" x2="192" y1="34" y2="34" stroke="#fff" stroke-width=".8" opacity=".8"/><line x1="140" x2="192" y1="40" y2="40" stroke="#fff" stroke-width=".8" opacity=".8"/><line x1="140" x2="192" y1="46" y2="46" stroke="#fff" stroke-width=".8" opacity=".8"/><line x1="140" x2="192" y1="52" y2="52" stroke="#fff" stroke-width=".8" opacity=".8"/><line x1="140" x2="192" y1="58" y2="58" stroke="#fff" stroke-width=".8" opacity=".8"/><ellipse cx="150" cy="52" rx="4" ry="3" fill="#fff" transform="rotate(-20 150 52)"/><line x1="153.6" y1="52" x2="153.6" y2="37" stroke="#fff" stroke-width="1.3"/><ellipse cx="164" cy="46" rx="4" ry="3" fill="#fff" transform="rotate(-20 164 46)"/><line x1="167.6" y1="46" x2="167.6" y2="31" stroke="#fff" stroke-width="1.3"/><ellipse cx="178" cy="40" rx="4" ry="3" fill="#ffd23f" transform="rotate(-20 178 40)"/><line x1="181.6" y1="40" x2="181.6" y2="25" stroke="#ffd23f" stroke-width="1.3"/></g></svg><span><b>노래 파일 채보</b><br><small>노래 파일을 악보로 옮겨 줘요 · 바로 고칠 수 있어요</small></span></button>
-      <button class="hcard game wide" id="h-sm" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gsc8" cx=".5" cy=".2" r="1"><stop offset="0" stop-color="#ffb0c0"/><stop offset="1" stop-color="#c2294e"/></radialGradient></defs><rect width="200" height="100" fill="url(#gsc8)"/><rect x="88" y="14" width="24" height="40" rx="12" fill="#e9e9ef" stroke="#888" stroke-width="2"/><line x1="90" x2="110" y1="22" y2="22" stroke="#aaa" stroke-width="1"/><line x1="90" x2="110" y1="28" y2="28" stroke="#aaa" stroke-width="1"/><line x1="90" x2="110" y1="34" y2="34" stroke="#aaa" stroke-width="1"/><line x1="90" x2="110" y1="40" y2="40" stroke="#aaa" stroke-width="1"/><path d="M80 44a20 20 0 0 0 40 0" stroke="#fff" stroke-width="3" fill="none"/><line x1="100" y1="64" x2="100" y2="80" stroke="#fff" stroke-width="3"/><rect x="86" y="80" width="28" height="5" rx="2" fill="#fff"/><g fill="#fff"><text x="34" y="44" font-size="20">♪</text><text x="150" y="36" font-size="18">♫</text><text x="54" y="80" font-size="14">♩</text><text x="140" y="80" font-size="16">♪</text></g><path d="M30 13l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff3a3"/><path d="M170 57l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff3a3"/><path d="M130 9l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff3a3"/></svg><span><b>노래 만들기</b><br><small>흥얼거리면 코드·반주를 붙여 노래로 만들어 줘요</small></span></button>
+      <button class="hcard game wide" id="h-ts" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg11" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ffd965"/><stop offset="1" stop-color="#d4951a"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg11)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="40" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M63 62V52a37 37 0 0 1 74 0V62" fill="none" stroke-width="8"/><path d="M63 62V52a37 37 0 0 1 74 0V62" fill="none" stroke="#4a5680" stroke-width="4"/><rect x="53" y="52" width="18" height="30" rx="7" fill="#4a5680"/><rect x="129" y="52" width="18" height="30" rx="7" fill="#4a5680"/><rect x="67" y="57" width="7" height="20" rx="3" fill="#2a3350"/><rect x="126" y="57" width="7" height="20" rx="3" fill="#2a3350"/><g fill="#fff" stroke="none"><rect x="83.2" y="62.0" width="3.6" height="8" rx="1.8"/><rect x="89.2" y="57.0" width="3.6" height="18" rx="1.8"/><rect x="95.2" y="53.0" width="3.6" height="26" rx="1.8"/><rect x="101.2" y="56.0" width="3.6" height="20" rx="1.8"/><rect x="107.2" y="60.0" width="3.6" height="12" rx="1.8"/><rect x="113.2" y="63.0" width="3.6" height="6" rx="1.8"/></g></g></svg><span><b>노래 파일 채보</b><br><small>노래 파일을 악보로 옮겨 줘요 · 바로 고칠 수 있어요</small></span></button>
+      <button class="hcard game wide" id="h-sm" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg12" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#58d8e8"/><stop offset="1" stop-color="#1a84b0"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg12)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="24" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M78 33v6a22 22 0 0 0 44 0v-6" fill="none" stroke-width="3"/><path d="M93 56h14l-3 27h-8z" fill="#1f2742"/><rect x="88" y="50" width="24" height="7" rx="2" fill="#1f2742"/><rect x="84" y="12" width="32" height="40" rx="16" fill="#dfe4ee"/><g stroke="#8a96ad" stroke-width="1.4"><line x1="89" x2="111" y1="22" y2="22"/><line x1="87" x2="113" y1="28" y2="28"/><line x1="87" x2="113" y1="34" y2="34"/><line x1="87" x2="113" y1="40" y2="40"/><line x1="89" x2="111" y1="46" y2="46"/></g></g><g stroke="#1f2742" stroke-width="1.8"><ellipse cx="140" cy="30" rx="4.6" ry="3.5" fill="#fff" transform="rotate(-20 140 30)"/><path d="M144 29V14q6 3 7 10" fill="none"/></g></svg><span><b>노래 만들기</b><br><small>흥얼거리면 코드·반주를 붙여 노래로 만들어 줘요</small></span></button>
     </div>
     <div class="hcopy">© GLORY &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; <a href="#" id="hreload" style="color:inherit;pointer-events:auto">🔄 새로 불러오기</a> &nbsp;·&nbsp; <a href="#" id="hbk" style="color:inherit;pointer-events:auto">💾 백업</a> &nbsp;·&nbsp; v<span id="hver"></span></div>
   </div>
@@ -3700,6 +3681,7 @@ function capoInfo(){
 function chordSemis(){const c=capoInfo(); return (S.capo&&c)?S.semis-c.fret:S.semis;}
 
 let toastT;
+function toastAct(m,label,fn,ms){const t=$('toast');t.textContent=m;const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=label;b.onclick=()=>{clearTimeout(toastT);t.classList.remove('show');try{fn();}catch(e){}};t.appendChild(b);t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms||6000);}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400);}
 /* 사진/음악 인식은 '가져오기' 패널을 닫아도 백그라운드에서 계속 진행된다.
    패널을 닫은 뒤에도 아직 돌고 있다는 걸 보여주려고 화면 맨 위에 계속 떠 있는 표시줄. */
@@ -3759,7 +3741,7 @@ function railFocus(){
 }
 function renderMeta(){
   const m=$('meta');
-  m.innerHTML='<span>원키 <b style="color:var(--ribbon)">'+esc(origLabel())+'</b></span>'
+  m.innerHTML='<span>원키 <b style="color:var(--ribbon-t)">'+esc(origLabel())+'</b></span>'
    +'<span>→</span><span>연주키 <b style="color:var(--brass)">'+(S.num?'넘버':esc(targetLabel()))+'</b></span>'
    +'<span style="color:var(--line)">·</span>'
    +'<span>'+(S.semis===0?'원키 그대로':(S.semis>0?'+':'')+S.semis+'반음')+'</span>';
@@ -9492,7 +9474,7 @@ async function runOCR(){
     if(draft.fixN)chips.push(chip('배운 교정 <b>'+draft.fixN+'</b> 적용','good'));
     if(LACK)chips.push(chip('⚠ 확인할 마디 <b>'+LACK+'</b>','bad'));
     const items=[];
-    if(LACK)items.push('<b style="color:var(--ribbon)">음표를 빠뜨린 것 같은 마디 '+LACK+'개</b> — ⚠ 표시된 음표를 누르고 '
+    if(LACK)items.push('<b style="color:var(--ribbon-t)">음표를 빠뜨린 것 같은 마디 '+LACK+'개</b> — ⚠ 표시된 음표를 누르고 '
       +'<b>메뉴 → 오선보</b>에서 <b>둘로 쪼개기</b>·<b>＋ 넣기</b>로 채워 주세요.');
     items.push(melN?'<b>음표·박자·쉼표는 사진에서 잰 것</b>입니다(8분·4분쉼표까지). 틀린 음은 누르면 바로 고칠 수 있습니다.'
           /* ★ 아무것도 못 읽었을 때가 제일 중요하다 — 사용자가 다음에 뭐를 해야 하는지
@@ -10225,7 +10207,7 @@ async function runScan(){
     /* 음표를 빠뜨린 마디는 **인식이 끝난 그 자리에서** 알려 준다(v61). 사용자가 나중에
        눈으로 찾아내야 했던 것을 앱이 먼저 짚어 주는 것이 요구사항이었다 —
        *"처음부터 잘 발견할수 있도록 해야한다. 누락없이!!"* */
-    if(LACK)bits.push('<b style="color:var(--ribbon)">음표를 빠뜨린 것 같은 마디 '+LACK+'개</b>를 '
+    if(LACK)bits.push('<b style="color:var(--ribbon-t)">음표를 빠뜨린 것 같은 마디 '+LACK+'개</b>를 '
       +'⚠ 로 표시했습니다(가사 음절보다 음표가 적습니다) — 그 음표를 누르고 '
       +'<b>메뉴 → 오선보</b>에서 <b>둘로 쪼개기</b>나 <b>＋ 넣기</b>로 채워 주세요');
     if(LAST_TRUNCATED)bits.push('길이 제한으로 뒷부분이 잘렸을 수 있습니다 — 악보를 반씩 나눠 찍으면 더 잘 됩니다');
@@ -10415,7 +10397,8 @@ function openPanel(name){
       if($('go'))$('go').onclick=runScan;
       $('clr').onclick=()=>{S.photos=[];openPanel('scan')};
       body.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
-        S.photos.splice(+b.dataset.del,1); openPanel('scan');
+        const di=+b.dataset.del, gone=S.photos.splice(di,1)[0]; openPanel('scan');
+        toastAct('사진을 뺐어요','되돌리기',()=>{ if(gone&&!S.photos.includes(gone)){ S.photos.splice(Math.min(di,S.photos.length),0,gone); openPanel('scan'); } },6000);
       });
     }
   }
@@ -10797,11 +10780,11 @@ function openPanel(name){
       +'<div id="dbox" style="font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--paper);'
       +'background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto">'
       +'박자 '+P.beats+' · 총 '+tl.total+'박 · 멜로디 '+tl.melNotes+'음 · 어긋난 마디 '+tl.drift+'<br>'
-      +'멜로디 줄에 마디선: '+(/[♪♫][^\n]*\|/.test(S.raw)?'있음':'<b style="color:var(--ribbon)">없음</b>')+'<br><br>'
+      +'멜로디 줄에 마디선: '+(/[♪♫][^\n]*\|/.test(S.raw)?'있음':'<b style="color:var(--ribbon-t)">없음</b>')+'<br><br>'
       +(rows.length?rows.map((r,i)=>'단'+(i+1)+' 코드'+r.ch+' 마디'+r.bar
         +' / 멜로디 '+r.mel+'음 마디'+r.melBar
-        +(r.sums.length?' 박합['+r.sums.join(',')+']':' <b style="color:var(--ribbon)">멜로디 없음</b>')).join('<br>')
-        :'<b style="color:var(--ribbon)">읽어낸 단이 없습니다</b>')
+        +(r.sums.length?' 박합['+r.sums.join(',')+']':' <b style="color:var(--ribbon-t)">멜로디 없음</b>')).join('<br>')
+        :'<b style="color:var(--ribbon-t)">읽어낸 단이 없습니다</b>')
       +'</div>'
       +(tl.melNotes?'<p class="note" style="margin-top:14px"><b>읽어온 멜로디 계이름</b><br>'
         +'악보와 눈으로 대조해 보세요. 틀린 음은 <b>편집</b>에서 고칠 수 있습니다.</p>'
@@ -10872,7 +10855,7 @@ function openPanel(name){
       +'<button class="btn '+(accompOn()&&!melodyOn()?'on':'')+'" data-mix="acc">반주만</button>'
       +'</div>'
       +(!accompOn()&&!melodyOn()
-        ? '<p class="note" style="margin:-6px 0 14px"><b style="color:var(--ribbon)">지금은 아무 소리도 나지 않습니다.</b> 재생하면 화면 표시(마디·가사)만 따라갑니다.</p>'
+        ? '<p class="note" style="margin:-6px 0 14px"><b style="color:var(--ribbon-t)">지금은 아무 소리도 나지 않습니다.</b> 재생하면 화면 표시(마디·가사)만 따라갑니다.</p>'
         : '')
       /* ★ 멜로디·반주 소리 크기를 따로 조절한다(v65, 사용자 요청).
          *"멜로디와 반주음악 경우 멜로디가 반주에 묻힌다. 그래서 멜로디나 반주음악도
@@ -10894,7 +10877,7 @@ function openPanel(name){
       +'</div><p class="note" style="margin:-6px 0 14px">여러 개를 골라 함께 울릴 수 있습니다. 현악+플루트, 피아노+첼로처럼 겹쳐 보세요.<br>'
       +(instList().length
         ? '<b>다시 누르면 꺼집니다</b> — 전부 끄면 반주 없이 멜로디만 울립니다.'
-        : '<b style="color:var(--ribbon)">악기를 하나도 안 골랐습니다 — 반주는 쉽니다.</b> '
+        : '<b style="color:var(--ribbon-t)">악기를 하나도 안 골랐습니다 — 반주는 쉽니다.</b> '
           +(hasMelody()&&P.melody!==false?'멜로디만 울립니다.':'멜로디도 꺼져 있어 <b>아무 소리도 나지 않습니다.</b>'))
       +'</p>'
       +(hasMelody()
@@ -10931,7 +10914,7 @@ function openPanel(name){
         ? (()=>{const tl=buildTimeline();
             return '이 곡에는 <b>멜로디 '+tl.melNotes+'음</b>이 들어 있습니다. 각 단의 첫 코드에 맞춰 재생됩니다. '
               +(tl.bassNotes?'낮은음자리표 '+tl.bassNotes+'음도 함께 읽었습니다(위 <b>낮은음자리표도 재생</b>을 켜야 들립니다). ':'')
-              +(tl.drift?'<b style="color:var(--ribbon)">다만 '+tl.drift+'개 단에서 멜로디 길이가 마디와 맞지 않습니다. 그 부분은 어긋나게 들립니다.</b> ':'')
+              +(tl.drift?'<b style="color:var(--ribbon-t)">다만 '+tl.drift+'개 단에서 멜로디 길이가 마디와 맞지 않습니다. 그 부분은 어긋나게 들립니다.</b> ':'')
               +'오선보에서 읽어온 것이라 틀릴 수 있으니 원본과 비교해 확인하세요. ';})()
         : '이 차트에는 멜로디가 없습니다. 오선보 사진을 넣으면 멜로디까지 읽어옵니다. ')
       +'코드 하나를 한 마디로 잡되 차트에 <code>|</code>가 있으면 그 마디 안에서 나눕니다. '
@@ -11260,6 +11243,7 @@ function kbAllOff(){ for(const pid of [...KB.ptr.keys()])kbUp(pid); kbUnsustain(
 /* v156 — 건반 화면을 떠날 때 녹음·녹음 듣기·드럼 비트·메트로놈·진행 막대를 모두 멈춘다(예전엔 눌린 음만 껐다: 나가도 비트가 계속 돌고 자동 기입이 400ms 마다 악보를 다시 그렸다) */
 function kbLeave(){
   try{ const R=KB.rec; if(R.on){ kbRecStop(true); try{ if(R.notes.length)kbAutoSave(); }catch(e){} } kbPlayStop(); kbMetroStop(); kbBeatStop(true); kbPosStop(); }catch(e){}
+  try{ if(document.fullscreenElement===$('kb')){ const r=document.exitFullscreen(); if(r&&r.catch)r.catch(()=>{}); try{ screen.orientation.unlock(); }catch(e){} } }catch(e){}   /* v158: 건반 전체화면·가로 고정을 남기고 나가지 않는다 */
 }
 /* ---- 건반 화면 (v95: 가로로 길게 이어진 건반 + 미니맵 + 악기 팝업 + 건반 돌리기) ---- */
 const KB_WH=[]; for(let m=21;m<=108;m++)if(![1,3,6,8,10].includes(m%12))KB_WH.push(m);        // 흰 건반 52개 (A0~C8)
@@ -11364,7 +11348,7 @@ function instOpen(){
   $('instapkbox').hidden=ios; $('instalt').open=!and;
   $('instapknote').textContent=and?'':'안드로이드 폰용 파일이에요 — 폰으로 이 주소를 열어 내려받거나, 받은 파일을 폰으로 보내 설치하세요.';
   $('instapk').hidden=false; try{ fetch('harmonix.apk',{method:'HEAD',cache:'no-store'}).then(r=>{ if(!r.ok){ $('instapk').hidden=true; $('instapknote').textContent='APK 파일이 아직 올라와 있지 않아요 — 아래 「홈 화면에 추가」를 쓰세요.'; $('instalt').open=true; } }).catch(()=>{}); }catch(e){}
-  $('instpop').hidden=false;
+  $('instpop').hidden=false; try{ history.pushState({v:'home'},''); }catch(e){}
 }
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); INST_EVT=e; });
 addEventListener('appinstalled',()=>{ INST_EVT=null; instUpdate(); try{ toast('설치됐어요! 홈 화면에서 「하모닉스」를 열어 보세요'); }catch(e){} });
@@ -11375,6 +11359,7 @@ function showScreen(which){
   if(which!=='home'){ try{ localStorage.setItem('konti:last',which); }catch(e){} }
   else setTimeout(markLast,0);
   if(which!=='home')fsAuto();
+  if(which!=='ts'){ try{ $('tsaudio').pause(); }catch(e){} try{ if(TS.busy)TS.cancel=true; }catch(e){} }   /* v158: 곡 받아쓰기를 떠나면 소리는 멈추고 계산 중이던 일은 취소 */
   wakeSet(['kb','tn','mt','gm','sm','vb','wk','dk','dg'].includes(which));   // 연주·튜닝·박자 연습 중에는 화면이 꺼지지 않게
   document.documentElement.classList.toggle('hm',which!=='score'); KB.shown=which; $('home').hidden=which!=='home'; $('kb').hidden=which!=='kb'; $('tn').hidden=which!=='tn'; $('mt').hidden=which!=='mt'; $('gm').hidden=which!=='gm'; $('sm').hidden=which!=='sm'; $('vb').hidden=which!=='vb'; $('wk').hidden=which!=='wk'; $('dk').hidden=which!=='dk'; $('dg').hidden=which!=='dg'; if($('ts'))$('ts').hidden=which!=='ts';
   if(which!=='dk'&&typeof dkLeave==='function')dkLeave();
@@ -11390,6 +11375,7 @@ function showScreen(which){
   if(which!=='gm'&&typeof gmStop==='function')gmStop(true);
   if(which==='gm'&&typeof gmEnter==='function')gmEnter();
   if(which!=='kb'){ kbAllOff(); kbLeave(); }
+  { const hd=(id,on)=>{ const e=$(id); if(e&&!on)e.hidden=true; }; hd('kbrecpop',which==='kb'); hd('gmpop',which==='gm'); hd('gmlvpop',which==='gm'); hd('smpop',which==='sm'); }
   { const kp=$('kbpop'), tp=$('tnpop'); if(kp&&which!=='kb')kp.hidden=true; if(tp)tp.hidden=true; }   /* v156 UI1: 악기 고르기 창(튜너·건반)이 화면을 바꾼 뒤에도 홈 위에 남던 것 */
   if(which!=='tn'&&typeof tnStop==='function')tnStop();
   if(which!=='mt'&&typeof mtStop==='function')mtStop();
@@ -11418,7 +11404,7 @@ function goHome(){ if(P.playing)try{stopPlay();}catch(e){} showScreen('home'); }
   $('kbhome').onclick=back;
   $('gohome').onclick=back;
   /* v151(사용자: 「전체화면에서 뒤로가기 누르기가 불편」) — ① 화면 왼쪽 가장자리에서 오른쪽으로 밀면 뒤로 ② 터치 기기에서 ⌂ 단추를 크게 ③ 게임 중에 뒤로가면 일단 멈추고 「한 번 더」 */
-  window.addEventListener('popstate',()=>{ { const tp=$('tnpop'), kp=$('kbpop'); const op=(tp&&!tp.hidden)?tp:(kp&&!kp.hidden)?kp:null; if(op){ op.hidden=true; try{ history.pushState({v:KB.shown},''); }catch(e){} return; } }   /* v156 UI1: 악기 고르기 창이 열린 채 뒤로 가기면 창만 닫는다 */
+  window.addEventListener('popstate',()=>{ { const op=['bkpop','instpop','kbrecpop','gmlvpop','gmpop','smpop','tnpop','kbpop'].map($).find(e=>e&&!e.hidden); if(op){ op.hidden=true; if(!op.classList.contains('instov')&&KB.shown!=='home'){ try{ history.pushState({v:KB.shown},''); }catch(e){} } return; } }   /* v158: 백업·설치·내 녹음·곡/난이도·코드 창도 뒤로 가기에 닫힌다(홈 위 창 둘은 열 때 한 칸 쌓아 두었으므로 다시 쌓지 않는다) */   /* v156 UI1: 악기 고르기 창이 열린 채 뒤로 가기면 창만 닫는다 */
     if(exitGuard()){ try{ history.pushState({v:KB.shown},''); }catch(e){} return; } goHome(); });
   (function edgeSwipe(){ let st=null;
     addEventListener('touchstart',e=>{ const t=e.touches[0]; const play=e.target&&e.target.closest&&e.target.closest('#kbkeys,#gmkeys,#gmcv,#dkbox,#dgbox,#kbmap,#kbstaff,#tnkeys,#tnroll,#smroll,#smstaffbox,.smstaffbox,#gmtabs,input[type=range]'); /* v156: 가로로 끄는 미니맵·기입 악보·튜너 건반·슬라이더 등도 포함 */ /* 건반·드럼을 맨 왼쪽에서 오른쪽으로 쓸어 치다가(글리산도) 나가 버리지 않게 — 연주 영역에서 시작한 밀기는 뒤로가기가 아니다 */ st=(e.touches.length===1&&t.clientX<=18&&!play&&KB.shown!=='score'&&KB.shown!=='home')?{x:t.clientX,y:t.clientY,t:performance.now()}:null; },{passive:true});
@@ -11448,7 +11434,8 @@ function goHome(){ if(P.playing)try{stopPlay();}catch(e){} showScreen('home'); }
   $('kbvol').oninput=e=>{ KB.vol=e.target.value/100; };
   $('kbfs').onclick=async()=>{
     try{
-      if(document.fullscreenElement){ await document.exitFullscreen(); try{screen.orientation.unlock();}catch(e){} }
+      /* v158: 앱 전체(html)가 전체화면(자동 전체화면)일 때는 해제가 아니라 건반만 따로 전체화면으로 — 눌렀더니 전체화면이 꺼지던 것 */
+      if(document.fullscreenElement===$('kb')){ await document.exitFullscreen(); try{screen.orientation.unlock();}catch(e){} }
       else{ await $('kb').requestFullscreen(); try{ await screen.orientation.lock('landscape'); }catch(e){} }
     }catch(e){ toast('이 기기에서는 전체화면을 쓸 수 없어요. 「건반 돌리기」를 써 보세요.'); } };
   const wrap=$('kbkeys');
@@ -11484,6 +11471,12 @@ function goHome(){ if(P.playing)try{stopPlay();}catch(e){} showScreen('home'); }
   addEventListener('resize',redo);
   addEventListener('orientationchange',()=>setTimeout(redo,250));
   document.addEventListener('visibilitychange',()=>{ if(document.hidden)kbAllOff(); });
+  /* v158: 앱이 가려지면(홈 버튼·화면 끔·탭 전환) 마이크·녹음·박자·게임을 모두 멈춘다 — 안 그러면 뒤에서 마이크가 켜진 채 남는다 */
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden)return; const t=f=>{ try{ f(); }catch(e){} };
+    t(()=>tnStop()); t(()=>{ if(SM.recOn)smRecStop(); });
+    t(()=>{ if(VB.started&&!VB.over&&!VB.paused){ VB.paused=true; $('vbpause').textContent='▶'; } vbMicOff(); });
+    t(()=>{ if(WK.started&&!WK.over&&!WK.paused){ WK.paused=true; $('wkpause').textContent='▶'; } wkMicOff(); });
+    t(()=>{ if(DG.run)dgReset(); }); t(()=>mtStop()); t(()=>kbBeatStop()); });
 })();
 
 /* ============ 건반 녹음 · 악보 바로 기입 (v94, 사용자 요청) ============
@@ -12332,7 +12325,8 @@ const SM_STYLES={
 const SM_LEADS=[['flute','플루트'],['piano','피아노'],['violin','바이올린'],['ep','일렉 피아노'],['sax','색소폰'],['clarinet','클라리넷'],['brass','트럼펫'],['vibes','비브라폰'],['choir','합창(아~)'],['guitar','기타']];
 const SM={stream:null,src:null,proc:null,an:null,chunks:[],recOn:false,recSr:44100,recT0:0,metroT0:0,timer:null,mtimer:null,stt:null,sttText:'',sttOn:true,metro:true,
   bpm:90,recBpm:90,ts:4,key:{pc:0,minor:false},notes:[],chords:[],nb:0,style:'ballad',lead:'flute',snap:true,
-  tr:{voice:true,lead:true,harm:true,drums:true,intro:true,verse2:true},volV:1,volA:.8,transp:0,sel:-1,play:null,voiceBuf:null,voiceAt:0,lyric:'',trace:[]};
+  tr:{voice:true,lead:true,harm:true,drums:true,intro:true,verse2:true},volV:1,volA:.8,transp:0,sel:-1,play:null,voiceBuf:null,voiceAt:0,lyric:'',trace:[],
+  seg:'hmm'};   // v159: 음표 나누기 — 'hmm'(비터비, smSegHmm, 기본) / 'old'(문턱 방식 smSegment). A/B 용
 function smSave(){ try{ localStorage.setItem('konti:smlast',JSON.stringify({bpm:SM.bpm,recBpm:SM.recBpm,ts:SM.ts,key:SM.key,notes:SM.notes,chords:SM.chords,style:SM.style,lead:SM.lead,tr:SM.tr,volV:SM.volV,volA:SM.volA,lyric:SM.lyric,transp:SM.transp})); }catch(e){} }
 function smLoad(){ try{ const o=JSON.parse(localStorage.getItem('konti:smlast')||'null'); if(!o||!o.notes||!o.notes.length)return false; Object.assign(SM,o); SM.tr=Object.assign({voice:true,lead:true,harm:true,drums:true,intro:true,verse2:true},o.tr); SM.voiceBuf=null; smFixBars(); return true; }catch(e){ return false; } }
 const smSpb=()=>60/(SM.bpm*(smVoiceOk()?(SM.vrate||1):1));   // 목소리를 음정 보정해 틀 때는 반주도 같은 비율로
@@ -12342,14 +12336,20 @@ function smScale(){ return SM.key.minor?[0,2,3,5,7,8,10,11]:[0,2,4,5,7,9,11]; }
 function smChordName(c){ return c?showChord(c,0,smPref()):'–'; }
 
 /* ---------- ① 녹음 ---------- */
+/* v159 B4: 녹음 버튼을 연타하면 허락창을 기다리는 사이 smRecStart 가 두 번 돌아 마이크 스트림이 둘 생겼다 — 시작하는 동안은 막는다 */
 async function smRecStart(){
+  if(SM.recOn||SM.starting)return; SM.starting=true;
+  try{ await smRecStart2(); }finally{ SM.starting=false; }
+}
+async function smRecStart2(){
   if(SM.recOn)return; smStop();
   const ctx=AC(); if(!ctx){ toast('이 브라우저는 소리 기능을 쓸 수 없어요'); return; }
   try{ await ctx.resume(); }catch(e){}
   let stream;
   try{ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}}); }
   catch(e){ smStatus('마이크를 쓸 수 없어요 — 브라우저 주소창 옆 🔒 에서 마이크를 허용해 주세요.','err'); return; }
-  SM.stream=stream; SM.chunks=[]; SM.trace=[]; SM.lv={notes:[],cur:null,cand:null,quiet:0,t0:performance.now(),curve:[]}; $('smstaff').innerHTML=smStaffSvg([],-1,{minW:$('smstaff').clientWidth-4}); SM.recSr=ctx.sampleRate; SM.recBpm=SM.bpm=Math.max(50,Math.min(160,+$('smbpm').value||90));
+  if(KB.shown!=='sm'||SM.recOn){ try{ stream.getTracks().forEach(t=>t.stop()); }catch(e){} return; }   /* v158: 허락창을 기다리는 사이 화면을 떠났으면 녹음을 시작하지 않는다 */
+  SM.stream=stream; SM.chunks=[]; SM.trace=[]; SM.lv={notes:[],cur:null,cand:null,quiet:0,t0:performance.now(),curve:[]}; $('smstaff').innerHTML=smStaffSvg([],-1,{minW:$('smstaff').clientWidth-4}); SM.recSr=ctx.sampleRate; SM.recPend=Math.max(50,Math.min(160,+$('smbpm').value||90));   /* v159 B5: 분석이 성공한 뒤에만 SM.bpm 에 넣는다(실패하면 지난 노래의 빠르기가 그대로) */
   SM.src=ctx.createMediaStreamSource(stream);
   /* 작은 목소리 (v111, 사용자: "작은 목소리는 잘 안 들린다"): 마이크 소리를 키우고(감도), 큰 소리는 압축해 찢어지지 않게 한 뒤 녹음·분석한다 */
   SM.floor=.002;
@@ -12363,7 +12363,7 @@ async function smRecStart(){
   SM.proc.onaudioprocess=e=>{ if(!SM.recOn)return; const d=e.inputBuffer.getChannelData(0); if(!SM.chunks.length)SM.recT0=ctx.currentTime-d.length/ctx.sampleRate; SM.chunks.push(new Float32Array(d)); };
   SM.lim.connect(SM.proc);
   $('smstaff').hidden=false; $('smtrace').hidden=false; SM.recOn=true; SM.metro=$('smmetro').checked; SM.clickSound=$('smclick').checked; SM.sttOn=$('smstt').checked; smBeatShow(SM.metro);
-  const spb=60/SM.bpm, ts=SM.ts;
+  const spb=60/SM.recPend, ts=SM.ts;
   SM.metroT0=ctx.currentTime+.15+ts*spb;          // 한 마디 세고(카운트인) 그다음 박부터 노래
   if(SM.metro){ SM.mk=0; SM.mtimer=setInterval(()=>{ if(!SM.recOn)return; const base=SM.metroT0-ts*spb;
       while(base+SM.mk*spb<ctx.currentTime+.15){ const t=base+SM.mk*spb; if(t>=ctx.currentTime-.02)smClick(t,SM.mk%ts===0,SM.mk<ts,SM.mk); SM.mk++; } },25); }
@@ -12458,23 +12458,31 @@ function smSttStart(){
     r.onend=()=>{ if(SM.recOn&&SM.stt===r){ try{ r.start(); }catch(_){} } };
     r.start(); SM.stt=r; SM.sttFin=()=>fin; }catch(e){}
 }
-async function smRecStop(){
-  if(!SM.recOn)return; SM.recOn=false;
+/* v159 B3: 녹음 정리(멈추기·화면 떠나기 공통) — 예전 smLeave 는 노드를 안 떼고 소리 엔진도 새로 안 띄워서, 녹음 중에 나가면 통화 모드가 남았다 */
+function smRecCleanup(){
   clearInterval(SM.timer); clearInterval(SM.mtimer);
   $('smrec').textContent='🎙 녹음 시작'; $('smrec').classList.remove('rec'); smBeatShow(false);
   try{ SM.src.disconnect(); SM.boost.disconnect(); SM.lim.disconnect(); SM.proc.disconnect(); SM.zero.disconnect(); }catch(e){}
   try{ SM.stream.getTracks().forEach(t=>t.stop()); }catch(e){}
   smFreshAudio();
+}
+async function smRecStop(){
+  if(!SM.recOn)return; SM.recOn=false;
+  smRecCleanup();
   const stt=SM.stt; SM.stt=null; if(stt){ try{ stt.stop(); }catch(e){} await new Promise(r=>setTimeout(r,900)); }
   let n=0; for(const c of SM.chunks)n+=c.length; if(n<SM.recSr*.6){ smStatus('녹음이 너무 짧아요. 다시 해 볼까요?','err'); return; }
   const ctx=AC(), buf=ctx.createBuffer(1,n,SM.recSr), d=buf.getChannelData(0); let o=0; for(const c of SM.chunks){ d.set(c,o); o+=c.length; }
   SM.chunks=[];
   const beat0=SM.metro?Math.max(0,SM.metroT0-SM.recT0):null;
-  await smFromBuffer(buf,beat0);
+  await smFromBuffer(buf,beat0,false,SM.recPend);
 }
 async function smFile(f){
   if(!f)return; smStop(); smStatus('소리 파일을 읽는 중…','');
-  try{ const ab=await f.arrayBuffer(); const buf=await AC().decodeAudioData(ab); SM.sttText=''; SM.recBpm=SM.bpm=Math.max(50,Math.min(160,+$('smbpm').value||90)); await smFromBuffer(buf,null,true); }
+  try{ const ab=await f.arrayBuffer(); let buf=await AC().decodeAudioData(ab); SM.sttText='';
+    /* v159 B7: 긴 파일은 앞 60초만(녹음과 같은 한도) — 통째로 재면 몇 분짜리 노래에서 화면이 오래 멈췄다 */
+    if(buf.duration>60.5){ const n=Math.floor(60*buf.sampleRate), cut=new AudioBuffer({length:n,sampleRate:buf.sampleRate,numberOfChannels:buf.numberOfChannels}); for(let c=0;c<buf.numberOfChannels;c++)cut.copyToChannel(buf.getChannelData(c).subarray(0,n),c);
+      toast('파일이 '+Math.round(buf.duration)+'초라 앞 60초만 분석해요'); buf=cut; }
+    await smFromBuffer(buf,null,true,Math.max(50,Math.min(160,+$('smbpm').value||90))); }
   catch(e){ smStatus('이 파일은 읽을 수 없어요(mp3·wav·m4a·webm 등 소리 파일을 골라 주세요).','err'); }
 }
 
@@ -12492,12 +12500,45 @@ function smFixOctaves(fr){
     i=j+1; }
   return fixed;
 }
-function smPitchTrack(buf){
+/* v159 B7: 노래 만들기 전용 YIN — 공용 yinPitch 와 **같은 답**을 내되, 문턱(0.2) 아래 첫 골짜기를 찾아 바닥까지 내려가면
+   그 뒤 τ 는 계산하지 않는다(누적 평균은 앞에서부터만 쓰므로 결과가 같다). 목소리(τ≈30~120)에서 τ 290 까지 다 재던 것을 줄인다.
+   문턱 아래 골짜기가 없으면 끝까지 재어 공용과 똑같이 최솟값을 쓴다. */
+function smYin(buf,sr){
+  const N=buf.length, half=N>>1, tauMax=Math.min(half-1,Math.floor(sr/38)), tauMin=Math.max(2,Math.floor(sr/2200));
+  let rms=0; for(let i=0;i<N;i++)rms+=buf[i]*buf[i]; rms=Math.sqrt(rms/N);
+  const d=new Float32Array(tauMax+1); d[0]=1; let run=0, done=0;
+  const calc=t=>{ while(done<t&&done<tauMax){ const tau=++done; let s=0; for(let i=0;i<half;i++){ const x=buf[i]-buf[i+tau]; s+=x*x; } run+=s; d[tau]=run>0?s*tau/run:1; } };
+  let tau=-1;
+  for(let t=tauMin;t<=tauMax;t++){ calc(t); if(d[t]<.2){ calc(t+1); while(t+1<=tauMax&&d[t+1]<d[t]){ t++; calc(t+1); } tau=t; break; } }
+  if(tau<0){ calc(tauMax); let m=tauMin; for(let t=tauMin;t<=tauMax;t++)if(d[t]<d[m])m=t; if(d[m]<.38)tau=m; }
+  if(tau<0)return {rms,f:null};
+  calc(tau+1);
+  const a=d[tau-1]===undefined?d[tau]:d[tau-1], c=tau+1<=tauMax?d[tau+1]:d[tau], den=a+c-2*d[tau];
+  const sh=den!==0?(a-c)/(2*den):0, t2=tau+Math.max(-1,Math.min(1,sh));
+  // 다른 골짜기(재어 둔 범위 안) — 음표 나누기(smSegHmm)가 관측 후보로 쓴다. 답(f·prob)에는 영향 없음
+  let cd=null; for(let t=tauMin+1;t<done;t++){ if(t===tau||d[t]>=.6||!(d[t]<d[t-1]&&d[t]<=d[t+1]))continue; (cd||(cd=[])).push([sr/t,1-d[t]]); }
+  if(cd&&cd.length>2){ cd.sort((x,y)=>y[1]-x[1]); cd.length=2; }
+  return {rms,f:sr/t2,prob:1-d[tau],cd};
+}
+function smPitchTrack(buf){ const st=smPtInit(buf); for(let p=0;p+st.N<=st.n;p+=st.hop)smPtFrame(st,p); return smPtDone(st); }
+/* 진행률을 보이며 300프레임(3초)마다 화면에 양보한다 — 60초 녹음에서 화면이 몇 초씩 굳던 것 */
+async function smPitchTrackAsync(buf,prog){
+  const st=smPtInit(buf), tot=Math.max(1,Math.floor((st.n-st.N)/st.hop)+1); let k=0;
+  for(let p=0;p+st.N<=st.n;p+=st.hop){ smPtFrame(st,p); if(++k%300===0){ if(prog)prog(k/tot); await new Promise(r=>setTimeout(r,0)); } }
+  return smPtDone(st);
+}
+function smPtInit(buf){
   const sr0=buf.sampleRate, ch=buf.numberOfChannels, L=buf.length, f=Math.max(1,Math.round(sr0/11025)), sr=sr0/f, n=Math.floor(L/f), x=new Float32Array(n);
   for(let c=0;c<ch;c++){ const d=buf.getChannelData(c); for(let i=0;i<n;i++){ let s=0; for(let k=0;k<f;k++)s+=d[i*f+k]||0; x[i]+=s/f/ch; } }
-  const N=1024, hop=Math.round(sr*.01), fr=[];
-  for(let p=0;p+N<=n;p+=hop){ const r=yinPitch(x.subarray(p,p+N),sr,0), c=p+N/2; let e=0; for(let i=c-128;i<c+128;i++)e+=x[i]*x[i];
-    fr.push({t:c/sr,rms:r.rms,e:Math.sqrt(e/256),f:r.f,prob:r.prob||0}); }
+  return {x,sr,n,N:1024,hop:Math.round(sr*.01),fr:[]};
+}
+function smPtFrame(st,p){
+  const {x,sr,N}=st, seg=x.subarray(p,p+N), r=window.__OLDYIN?yinPitch(seg,sr,0):smYin(seg,sr), c=p+N/2; let e=0,h=0,e2=0; const w2=r.f?Math.min(256,Math.max(96,Math.round(1.5*sr/r.f)))>>1:128;
+  for(let i=c-128;i<c+128;i++){ const v=x[i]*x[i]; e+=v; if(i>=c-w2&&i<c+w2)e2+=v; const dx=x[i]-x[i-1]; h+=dx*dx; }
+  st.fr.push({t:c/sr,rms:r.rms,e:Math.sqrt(e/256),e2:Math.sqrt(e2/(2*w2)),hf:Math.sqrt(h/256),f:r.f,prob:r.prob||0,cd:r.cd||null});   // e2: 짧은 창(9ms~, 한 주기 반) — 20ms 짜리 끊김도 보이게(음표 나누기의 시작 신호)
+}
+function smPtDone(st){
+  const fr=st.fr, hop=st.hop, sr=st.sr;
   // 음높이 창(93ms)은 음 사이의 짧은 끊김보다 길다 — 끊김·다시 내기는 짧은 창(23ms)의 소리 크기(e)로 본다
   const rr=fr.map(q=>q.e).sort((a,b)=>a-b), p90=rr[Math.floor(rr.length*.9)]||0, p10=rr[Math.floor(rr.length*.1)]||0, gate=Math.max(.0012,p10*3,p90*.09);   // 작은 목소리도 잡게 — 소음 바닥 기준
   for(const q of fr){ q.mf=(q.f&&q.prob>.45&&q.e>gate&&q.f>60&&q.f<1200)?69+12*Math.log2(q.f/440):NaN; }
@@ -12505,27 +12546,130 @@ function smPitchTrack(buf){
   for(let i=0;i<fr.length;i++){ if(isNaN(fr[i].mf))continue; const w=[]; for(let k=i-2;k<=i+2;k++)if(fr[k]&&!isNaN(fr[k].mf))w.push(fr[k].mf); w.sort((a,b)=>a-b); fr[i].sm=w[w.length>>1]; }
   return {fr,hop:hop/sr,gate};
 }
+/* v159 B1: 전체 음정 보정을 프레임마다가 아니라 **음마다** 잰다. 예전엔 모든 프레임의 원형 평균이라 비브라토(±60센트)가
+   반음 경계를 넘나들며 평균이 엉뚱한 쪽으로 쏠렸다(실측: 0.18반음 높게 부른 것이 −0.31 로). 먼저 off=0 으로 음을 나누고,
+   음마다 중앙값을 길이로 가중해 원형 평균한 뒤 그만큼 빼고 다시 나눈다(끝의 같은 음 잇기가 반올림에 기대므로).
+   ★ 음의 높이도 그 음 구간 [s,e] 의 **프레임 전부**의 중앙값으로 잰다. 예전엔 조각(비브라토가 문턱 0.6을 넘을 때마다 잘린 첫 조각)의
+     값만 써서 비브라토 한쪽 끝으로 0.17반음 쏠렸다(실측 ±60센트). 0.09초 못 된 조각은 버려지고 잇기에서 첫 조각 값만 남았기 때문이다. */
+function smFrMed(fr,i0,s,e){
+  const v=[]; for(let k=Math.max(0,i0);k<fr.length&&fr[k].t<=e+1e-9;k++){ const q=fr[k]; if(q.t<s-1e-9||q.sm===undefined||isNaN(q.mf))continue; v.push(q.sm); }
+  if(v.length>=5)v.splice(0,2); if(!v.length)return NaN; v.sort((a,b)=>a-b); return v[v.length>>1];
+}
 function smSegment(fr){
-  // 전체 음정 보정: 노래하는 사람이 통째로 조금 높거나 낮게 부른 만큼을 뺀다
-  let sx=0,sy=0; for(const q of fr)if(q.sm!==undefined&&!isNaN(q.mf)){ const a=2*Math.PI*(q.sm-Math.round(q.sm)); sx+=Math.cos(a); sy+=Math.sin(a); }
-  const off=Math.atan2(sy,sx)/(2*Math.PI);
+  const a0=smSegment1(fr,0); let sx=0,sy=0;
+  for(const n of a0){ const w=Math.max(.05,n.e-n.s), a=2*Math.PI*(n.mf-Math.round(n.mf)); sx+=w*Math.cos(a); sy+=w*Math.sin(a); }
+  const off=a0.length&&!window.__OLDOFF?Math.atan2(sy,sx)/(2*Math.PI):smOffFrames(fr);
+  return smSegment1(fr,off);
+}
+function smOffFrames(fr){ let sx=0,sy=0; for(const q of fr)if(q.sm!==undefined&&!isNaN(q.mf)){ const a=2*Math.PI*(q.sm-Math.round(q.sm)); sx+=Math.cos(a); sy+=Math.sin(a); } return Math.atan2(sy,sx)/(2*Math.PI); }
+function smSegment1(fr,off){
   const notes=[]; let cur=null, gap=0, chg=0, gapRe=false;
-  const close=end=>{ if(!cur)return; const ps=cur.ps.slice(Math.min(2,cur.ps.length-1)).sort((a,b)=>a-b); cur.mf=ps[ps.length>>1]-off; cur.e=end; if(cur.e-cur.s>=.09)notes.push(cur); cur=null; };
+  const close=end=>{ if(!cur)return; const ps=cur.ps.slice(Math.min(2,cur.ps.length-1)).sort((a,b)=>a-b); cur.e=end; const fm=smFrMed(fr,cur.i0,cur.s,end); cur.mf=(isNaN(fm)?ps[ps.length>>1]:fm)-off; if(cur.e-cur.s>=.09)notes.push(cur); cur=null; };
   for(let i=0;i<fr.length;i++){ const q=fr[i];
     if(q.sm===undefined||isNaN(q.mf)){ gap++; if(cur&&q.e<cur.pk*.5)cur.dip=true; if(gap>=3){ close(fr[i-gap+1]?fr[i-gap+1].t:q.t); gapRe=true; } continue; }
     gap=0;
-    if(!cur){ cur={s:q.t,ps:[q.sm],pk:q.e,dip:false,re:gapRe}; gapRe=false; chg=0; continue; }
+    if(!cur){ cur={s:q.t,i0:i,ps:[q.sm],pk:q.e,dip:false,re:gapRe}; gapRe=false; chg=0; continue; }
     const tail=cur.ps.slice(-6).sort((a,b)=>a-b), ref=tail[tail.length>>1];
-    if(Math.abs(q.sm-ref)>.6){ chg++; if(chg>=3){ const st=fr[i-2]; const keep=cur.ps.splice(cur.ps.length-2,2); close(st.t); cur={s:st.t,ps:keep.concat([q.sm]),pk:q.e,dip:false}; chg=0; } else cur.ps.push(q.sm); continue; }
+    if(Math.abs(q.sm-ref)>.6){ chg++; if(chg>=3){ const st=fr[i-2]; const keep=cur.ps.splice(cur.ps.length-2,2); close(st.t); cur={s:st.t,i0:i-2,ps:keep.concat([q.sm]),pk:q.e,dip:false}; chg=0; } else cur.ps.push(q.sm); continue; }
     chg=0;
     if(q.e<cur.pk*.5)cur.dip=true;   // 같은 높이로 다시 낸 소리: 크기가 확 줄었다가 다시 커진다
-    else if(cur.dip&&q.e>cur.pk*.7&&cur.ps.length>6){ close(q.t); cur={s:q.t,ps:[q.sm],pk:q.e,dip:false,re:true}; continue; }
+    else if(cur.dip&&q.e>cur.pk*.7&&cur.ps.length>6){ close(q.t); cur={s:q.t,i0:i,ps:[q.sm],pk:q.e,dip:false,re:true}; continue; }
     cur.ps.push(q.sm); cur.pk=Math.max(cur.pk,q.e);
   }
   close(fr.length?fr[fr.length-1].t:0);
   // 같은 높이로 아주 짧게 끊긴 것은 한 음으로
-  const out=[]; for(const nt of notes){ const L=out[out.length-1]; if(L&&!nt.re&&Math.round(L.mf)===Math.round(nt.mf)&&nt.s-L.e<.025){ L.e=nt.e; continue; } out.push(nt); }
+  const out=[]; for(const nt of notes){ const L=out[out.length-1]; if(L&&!nt.re&&Math.round(L.mf)===Math.round(nt.mf)&&nt.s-L.e<.025){ L.e=nt.e; const fm=smFrMed(fr,L.i0,L.s,L.e); if(!isNaN(fm))L.mf=fm-off; continue; } out.push(nt); }
   out.off=off; return out;
+}
+/* v159 P1+P2: pYIN 식 비터비 음표 나누기(SM.seg==='hmm').
+   상태 = 반음 36~84 각각 {시작, 유지} + 무성. 관측 = 프레임의 YIN 후보(주 후보 + 다른 골짜기 + 옥타브 위아래 약하게),
+   반음 중심에서 σ 0.4 반음 가우스. 유지→다른 음 시작은 ±7반음 안에서만(멀수록 비싸게), 옥타브 이동은 아주 비싸게.
+   같은 높이를 다시 내는 것(레가토 반복음)은 **소리 크기 상승 + 고역(자음·숨) 변화**가 함께 있을 때만 '시작' 상태가 싸진다.
+   비브라토는 한 음 안에서 반음 가까이 흔들려도, 음을 바꾸는 값(전이 벌점)이 흔들림의 이득보다 커서 한 음으로 남는다.
+   ★ 노래 파일 채보의 tsSplitRepeats 는 스펙트럼 봉우리(q.h)·변화량(flux)이 있어야 해서 그대로는 못 쓴다 — 같은 생각(크기 상승 + 다른 신호 동시)을 프레임 값으로 옮겼다. */
+const SM_HMM={lo:36,hi:84,sig:.4,pUU:.95,pSS:.995,pSU:.004,newC:7,newStep:.35,reC:1.2,octC:18,aBase:.02,sBase:.95,o0:.25,oK:12,maxD:7};
+function smOnsets(fr){
+  const n=fr.length, o=new Float32Array(n);
+  for(let t=1;t<n;t++){ let me=1e9,mh=1e9; for(let k=Math.max(0,t-6);k<t;k++){ const ek=fr[k].e2!==undefined?fr[k].e2:fr[k].e; if(ek<me)me=ek; if(fr[k].hf<mh)mh=fr[k].hf; }
+    const er=(fr[t].e2!==undefined?fr[t].e2:fr[t].e)/Math.max(1e-6,me), hr=(fr[t].hf||0)/Math.max(1e-6,mh||1e-6);
+    const a=Math.max(0,Math.min(1,Math.log(er)/Math.log(3))), b=Math.max(0,Math.min(1,Math.log(Math.max(1,hr))/Math.log(3)));
+    o[t]=a*(.4+.6*b); }
+  // 봉우리만 남긴다(한 번 다시 낸 소리에 시작이 한 번)
+  const pk=new Float32Array(n); for(let t=1;t<n-1;t++)if(o[t]>=o[t-1]&&o[t]>o[t+1])pk[t]=o[t];
+  return pk;
+}
+/* 관측 높이: 앞뒤 ±4프레임(90ms, 비브라토 반 주기)에서 지금 프레임과 1.5반음 안인 값만 모아 가운데 다섯의 평균 —
+   비브라토 흔들림을 2/3 로 줄이고, 옥타브 튐 같은 동떨어진 값은 빼고 본다. 짧은 음(16분)도 가운데 프레임에서는 제 높이가 남는다. */
+function smHmmObs(fr){
+  const T=fr.length, P=new Float32Array(T);
+  for(let t=0;t<T;t++){ const q=fr[t]; if(isNaN(q.mf)||q.sm===undefined){ P[t]=NaN; continue; } const v=[];
+    for(let k=Math.max(0,t-4);k<=Math.min(T-1,t+4);k++){ const r=fr[k]; if(isNaN(r.mf)||r.sm===undefined||Math.abs(r.sm-q.sm)>1.5)continue; v.push(r.sm); }
+    v.sort((a,b)=>a-b); const cut=v.length>=7?2:(v.length>=5?1:0); let s=0,n=0; for(let i=cut;i<v.length-cut;i++){ s+=v[i]; n++; } P[t]=s/n; }
+  return P;
+}
+function smSegHmm(fr){
+  const H=Object.assign({},SM_HMM,window.__SMHMM||{}), P=smHmmObs(fr), ons=smOnsets(fr);
+  let off=smSegment(fr).off||0, out=smHmmRun(fr,off,H,P,ons);
+  // 음정 보정을 비터비로 나눈 음에서 다시 잰다(옛 길의 조각은 비브라토가 크면 한쪽 끝으로 쏠린다) — 많이 다르면 한 번 더
+  if(out.length){ let sx=0,sy=0; for(const n of out){ const c=n.mf+off; let s=0,k=0; for(let t=n.i0+2;t<fr.length&&fr[t].t<n.e;t++){ const q=fr[t]; if(q.sm===undefined||isNaN(q.mf)||Math.abs(q.sm-c)>1.5)continue; s+=q.sm; k++; }   // 음 안 프레임의 평균(비브라토는 여러 주기를 평균하면 가운데로 모인다)
+      const m=k>=5?s/k:c, w=Math.max(.05,n.e-n.s), a=2*Math.PI*(m-Math.round(m)); sx+=w*Math.cos(a); sy+=w*Math.sin(a); }
+    const off2=Math.atan2(sy,sx)/(2*Math.PI); if(Math.abs(off2-off)>.04){ off=off2; out=smHmmRun(fr,off,H,P,ons); } }
+  return out;
+}
+function smHmmRun(fr,off,H,P,ons){
+  const M=H.hi-H.lo+1, S=1+2*M, T=fr.length;
+  const out=[]; out.off=off; if(!T)return out;
+  const NEG=-1e9, lg=Math.log;
+  const EV=new Float32Array(M), score=new Float64Array(S), nxt=new Float64Array(S), bp=new Int16Array(T*S);
+  const emis=t=>{ const q=fr[t], ok=!isNaN(P[t]); const pv=ok?Math.min(.98,Math.max(.5,q.prob)):.03;
+    const C=[]; if(ok){ const m0=P[t]-off; C.push([m0,1],[m0+12,.06],[m0-12,.06]); if(q.cd)for(const [f,p] of q.cd){ const m=69+12*Math.log2(f/440)-off; if(Math.abs(m-m0)>.5)C.push([m,.35*p]); } }
+    let W=0; for(const c of C)W+=c[1];
+    for(let i=0;i<M;i++){ let s=0; const m=H.lo+i; for(const [cm,w] of C){ const z=(cm-m)/H.sig; if(z>-6&&z<6)s+=w*Math.exp(-.5*z*z); } EV[i]=lg(pv*Math.max(1e-5,W?s/W:0)+1e-12); }
+    return lg(1-pv+1e-6); };
+  const lUU=lg(H.pUU), lUA=lg((1-H.pUU)/M), lSS=lg(H.pSS), lSU=lg(H.pSU);
+  // t=0
+  { const eu=emis(0); score[0]=eu; for(let i=0;i<M;i++){ score[1+i]=lUA+EV[i]; score[1+M+i]=NEG; } }
+  for(let t=1;t<T;t++){ const eu=emis(t), o=ons[t], pa=1/(1+Math.exp(-(o-H.o0)*H.oK)), lA=lg(H.aBase+pa), lS=lg(1-H.sBase*pa), base=t*S;
+    // 무성
+    let b=score[0]+lUU, bi=0; for(let i=0;i<M;i++){ const v=score[1+M+i]+lSU; if(v>b){ b=v; bi=1+M+i; } } nxt[0]=b+eu; bp[base]=bi;
+    for(let i=0;i<M;i++){
+      // 시작(i): 무성에서 · 유지(j)에서 ±maxD · 옥타브
+      let ba=score[0]+lUA, ai=0;
+      for(let j=Math.max(0,i-H.maxD);j<=Math.min(M-1,i+H.maxD);j++){ const dd=Math.abs(i-j), v=score[1+M+j]-(dd===0?H.reC:H.newC+H.newStep*dd); if(v>ba){ ba=v; ai=1+M+j; } }
+      for(const j of [i-12,i+12])if(j>=0&&j<M){ const v=score[1+M+j]-H.octC; if(v>ba){ ba=v; ai=1+M+j; } }
+      nxt[1+i]=ba+EV[i]+lA; bp[base+1+i]=ai;
+      // 유지(i): 시작(i) 또는 유지(i)
+      const v1=score[1+i], v2=score[1+M+i]+lSS; if(v1>=v2){ nxt[1+M+i]=v1+EV[i]+lS; bp[base+1+M+i]=1+i; } else { nxt[1+M+i]=v2+EV[i]+lS; bp[base+1+M+i]=1+M+i; }
+    }
+    score.set(nxt);
+  }
+  let st=0; for(let s=1;s<S;s++)if(score[s]>score[st])st=s;
+  const path=new Int16Array(T); for(let t=T-1;t>=0;t--){ path[t]=st; if(t>0)st=bp[t*S+st]; }
+  if(window.__HMMDBG){ let s='',p=-1,c=0; const nm=x=>x===0?'u':(x<=M?'a'+(H.lo+x-1):'s'+(H.lo+x-1-M)); for(let t=0;t<=T;t++){ const x=t<T?path[t]:-2; if(x===p){ c++; continue; } if(p!==-1)s+=nm(p)+'x'+c+'@'+fr[t-c].t.toFixed(2)+' '; p=x; c=1; } window.__HMMDBG.path=s; window.__HMMDBG.ons=Array.from(ons).map((v,i)=>v>.2?fr[i].t.toFixed(2)+':'+v.toFixed(2):null).filter(Boolean).join(' '); }
+  // 길을 음표로
+  let cur=null, prevUn=true;
+  const fin=tEnd=>{ if(!cur)return; const e=fr[Math.min(T-1,tEnd)].t; cur.e=e;
+    const v=[]; for(let k=cur.i0;k<tEnd&&k<T;k++)if(!isNaN(P[k]))v.push(P[k]); if(v.length>=5)v.splice(0,2); v.sort((a,b)=>a-b);   // 음 높이 = 관측(비브라토를 줄인 값)의 중앙값
+    cur.mf=(v.length?v[v.length>>1]:H.lo+cur.k+off)-off; if(e-cur.s>=.09)out.push(cur); cur=null; };
+  for(let t=0;t<T;t++){ const s=path[t];
+    if(s===0){ fin(t); prevUn=true; continue; }
+    if(s<=M){ const k=s-1, same=!!(cur&&cur.k===k); fin(t); cur={s:fr[t].t,i0:t,k,re:same}; prevUn=false; continue; }
+    if(!cur){ cur={s:fr[t].t,i0:t,k:s-1-M,re:false}; } prevUn=false; }
+  fin(T-1);
+  return out;
+}
+/* v159 P3: 아주 짧은 음(0.12초 또는 1/4박 미만)이 바로 붙은 이웃과 2반음 안이면 이웃에 흡수한다 — 음 사이를 미끄러질 때 걸친 음,
+   긴 음 앞에서 아래·위로 퍼 올리는 스쿱(scoop)이 따로 음표가 되던 것. 긴 음 바로 앞이면 그 긴 음 쪽으로, 아니면 높이가 가까운 쪽으로. */
+function smAbsorb(seg,spb){
+  if(window.__NOABSORB)return seg; const off=seg.off, a=seg.map(s=>Object.assign({},s)), lim=Math.max(.12,spb/4);
+  for(let it=0;it<a.length;){ const n=a[it], d=n.e-n.s; if(d>=lim-1e-9||a.length<=2){ it++; continue; }
+    const P=a[it-1], N=a[it+1], adj=(x,y)=>y.s-x.e<.05;
+    const okP=P&&adj(P,n)&&Math.abs(P.mf-n.mf)<=2.2, okN=N&&adj(n,N)&&Math.abs(N.mf-n.mf)<=2.2;
+    if(!okP&&!okN){ it++; continue; }
+    const toN=okN&&(!okP||(N.e-N.s>=2*d&&N.e-N.s>=spb*.75)||Math.abs(N.mf-n.mf)<Math.abs(P.mf-n.mf));
+    if(toN){ N.s=n.s; if(n.re)N.re=true; } else P.e=n.e;
+    a.splice(it,1); if(it>0)it--; }
+  a.off=off; return a;
 }
 function smTempo(ons,bpm0){   // 메트로놈 없이 부른 것: 시작 음들이 8분 격자에 가장 잘 맞는 빠르기·위상
   let best={cost:1e9,bpm:bpm0||90,ph:0};
@@ -12539,22 +12683,28 @@ function smNormalize(buf){   // 녹음을 일정한 크기로 키운다(최대 2
   if(pk<1e-5)return 0; const g=Math.min(20,.9/pk); if(g<=1.05)return g;
   for(let c=0;c<buf.numberOfChannels;c++){ const d=buf.getChannelData(c); for(let i=0;i<d.length;i++)d[i]*=g; } return g;
 }
-async function smFromBuffer(buf,beat0,fromFile){
+async function smFromBuffer(buf,beat0,fromFile,bpmIn){
+  let bpm=bpmIn||SM.bpm;   // v159 B5: 분석이 끝나야 SM.bpm·SM.recBpm 에 넣는다
   const ng=smNormalize(buf); if(!ng){ smStatus('소리가 거의 녹음되지 않았어요. 마이크 허용·폰 마이크 구멍을 확인하고 「마이크 감도」를 높여 보세요.','err'); return; }
   smStatus('음 높이를 재는 중…',''); await new Promise(r=>setTimeout(r,30));
-  const {fr}=smPitchTrack(buf), seg=smSegment(fr);
+  const {fr}=await smPitchTrackAsync(buf,p=>smStatus('음 높이를 재는 중… '+Math.round(p*100)+'%',''));
+  let seg=SM.seg==='hmm'?smSegHmm(fr):smSegment(fr);
   if(seg.length<2){ smStatus('음을 거의 못 찾았어요. 조용한 곳에서 조금 더 크게, 「라~」나 「음~」으로 또박또박 불러 주세요.','err'); return; }
-  let spb=60/SM.bpm, b0;
-  if(beat0==null){ const tp=smTempo(seg.map(s=>s.s),SM.bpm); SM.bpm=SM.recBpm=tp.bpm; spb=60/tp.bpm; b0=tp.ph; }
+  let spb=60/bpm, b0;
+  /* v159 B6: 메트로놈 카운트인 동안 난 소리(헛기침·숨·박자 소리)는 버린다 — 첫 박 1박 앞보다 먼저 끝난 것만. 못갖춘 1박(첫 박 바로 앞 박)은 남긴다 */
+  if(beat0!=null&&!window.__NOCOUNTIN){ const off0=seg.off, k=seg.filter(s=>s.e>=beat0-spb); if(k.length>=2&&k.length<seg.length){ seg=k; seg.off=off0; } }
+  seg=smAbsorb(seg,spb);
+  if(beat0==null){ const tp=smTempo(seg.map(s=>s.s),bpm); bpm=tp.bpm; spb=60/tp.bpm; b0=tp.ph; }
   else{ b0=beat0; let bc=1e9,bo=0; for(let d=-.25;d<=.25001;d+=.02){ let c=0; for(const s of seg){ const u=(s.s-(b0+d*spb))/(spb/2); c+=Math.abs(u-Math.round(u)); } if(c<bc){ bc=c; bo=d; } } b0+=bo*spb; }
   // 8분 격자로
   let ns=seg.map(s=>({mf:s.mf,on:Math.round((s.s-b0)/spb*2)/2,end:Math.round((s.e-b0)/spb*2)/2}));
   ns.sort((a,b)=>a.on-b.on); const q=[];
   for(const n of ns){ const L=q[q.length-1]; if(L&&Math.abs(L.on-n.on)<1e-6){ if(n.end-n.on>L.end-L.on)q[q.length-1]=n; continue; } q.push(n); }
   for(let i=0;i<q.length;i++){ const nx=q[i+1]; let d=Math.max(.5,q[i].end-q[i].on); if(d>=1.5)d=Math.round(d); /* 긴 음은 끝을 일찍 놓기 쉽다 — 박 단위로 */ if(nx){ const room=nx.on-q[i].on; if(d>room)d=room; else if(room-d<=.5+1e-6)d=room; } q[i].dur=d; }
-  if(beat0==null){ const ds=q.map(n=>n.dur).sort((a,b)=>a-b); if(ds[ds.length>>1]<=.5&&SM.bpm*2<=160){ SM.bpm*=2; SM.recBpm=SM.bpm; spb/=2; for(const n of q){ n.on*=2; n.dur*=2; } } }   // 음이 거의 다 반 박이면 빠르기를 두 배로 본다
+  if(beat0==null){ const ds=q.map(n=>n.dur).sort((a,b)=>a-b); if(ds[ds.length>>1]<=.5&&bpm*2<=160){ bpm*=2; spb/=2; for(const n of q){ n.on*=2; n.dur*=2; } } }   // 음이 거의 다 반 박이면 빠르기를 두 배로 본다
   const first=q[0].on, bar0=SM.metro&&!fromFile?Math.floor(first/SM.ts)*SM.ts:first;
   for(const n of q)n.on-=bar0;
+  SM.bpm=SM.recBpm=bpm;
   SM.voiceAt=b0+bar0*spb;          // 녹음 안에서 노래 0박이 놓인 자리(초)
   /* v126: 내 목소리가 통째로 조금 높거나 낮게 녹음됐으면(노래하는 사람은 보통 그렇다) 악보 음은 보정했는데 **녹음 소리는 그대로**라 반주 코드와 부딪혔다.
      → 재생할 때 목소리를 그만큼 되돌려(재생 속도 2^(-보정/12), 최대 ±5%) 코드와 음정을 맞추고, 반주 빠르기도 같은 비율로 맞춘다(smSpb). */
@@ -12703,7 +12853,9 @@ async function smPlay(){
 async function smPlay2(){
   const ctx=AC(); if(!ctx){ toast('이 브라우저는 소리를 낼 수 없어요'); return; } try{ await ctx.resume(); }catch(e){}
   if(ctx.state!=='running'){ toast('소리 장치가 잠겨 있어요 — 한 번 더 눌러 주세요(폰 무음 모드·볼륨도 확인)'); return; }
+  const tok=SM.playTok=(SM.playTok||0)+1;
   if(!SM.quick){ $('smplay').textContent='… 악기 소리 받는 중'; await smPrewarm(true); } else smPrewarm(); SM.quick=false;   // 스타일을 바꿀 땐 기다리지 않는다(못 받은 음은 합성음으로 먼저)
+  if(KB.shown!=='sm'||tok!==SM.playTok){ if(!SM.play&&/^…/.test($('smplay').textContent))$('smplay').textContent='▶ 노래 듣기'; return; }   /* v159 B8: 샘플을 받는 사이 화면을 떠났거나 멈추기·다른 재생이 끼어들었으면 시작하지 않는다 */
   if(SM.play)return;
   const A=smEvents(), bus=ctx.createGain(); bus.gain.value=SM.volA; bus.connect(master);
   const vb=ctx.createGain(); vb.gain.value=SM.volV*1.4; vb.connect(master);
@@ -12726,6 +12878,7 @@ function smTick(){
   if(el>P2.total)smStop();
 }
 function smStop(){
+  SM.playTok=(SM.playTok||0)+1;   // 받는 중인 재생도 취소
   const P2=SM.play; if(!P2)return; SM.play=null; clearInterval(P2.iv);
   try{ const ctx=AC(); for(const g of [P2.bus,P2.vb]){ g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0,ctx.currentTime,.05); } P2.srcs.forEach(s=>{ try{ s.stop(); }catch(e){} });
     setTimeout(()=>{ try{ P2.bus.disconnect(); P2.vb.disconnect(); }catch(e){} },500); }catch(e){}
@@ -12863,7 +13016,7 @@ function smChordPop(i){
   $('smchre').onclick=()=>{ smFixBars(true); $('smpop').hidden=true; smRender(); smSave(); toast('코드를 다시 짐작했어요'); };
 }
 function smStatus(t,k){ const e=$('smstatus'); e.textContent=t; e.className=k||''; }
-function smLeave(){ smStop(); if(SM.recOn){ SM.recOn=false; clearInterval(SM.timer); clearInterval(SM.mtimer); try{ SM.stream.getTracks().forEach(t=>t.stop()); }catch(e){} try{ SM.stt&&SM.stt.stop(); }catch(e){} SM.stt=null; $('smrec').textContent='🎙 녹음 시작'; $('smrec').classList.remove('rec'); } }
+function smLeave(){ smStop(); if(SM.recOn){ SM.recOn=false; smRecCleanup(); try{ SM.stt&&SM.stt.stop(); }catch(e){} SM.stt=null; SM.chunks=[]; } }
 function smEnter(){ if(!SM.notes.length&&smLoad()){ $('smlyric').value=SM.lyric||''; smStatus('지난번에 만든 노래를 불러왔어요(녹음한 목소리는 저장되지 않아 멜로디 악기가 불러요).','ok'); } smRender(); }
 (function smInit(){
   $('h-sm').onclick=()=>{ showScreen('sm'); try{ history.pushState({v:'sm'},''); }catch(e){} };
@@ -12900,7 +13053,7 @@ function smEnter(){ if(!SM.notes.length&&smLoad()){ $('smlyric').value=SM.lyric|
   $('smnly').oninput=()=>{ const n=SM.notes[SM.sel]; if(!n)return; n.ly=$('smnly').value.trim(); smRender(); smSave(); };
   $('smpopx').onclick=()=>{ $('smpop').hidden=true; }; $('smpop').onclick=e=>{ if(e.target===$('smpop'))$('smpop').hidden=true; };
   $('smdemo').onclick=()=>{ smStop(); const o=[[67,0,1,'반'],[67,1,1,'짝'],[69,2,1,'반'],[67,3,1,'짝'],[72,4,2,'작'],[71,6,2,'은'],[67,8,1,'별'],[67,9,1,'아'],[69,10,1,'름'],[67,11,1,'답'],[74,12,2,'게'],[72,14,2,'빛']];
-    SM.notes=o.map(a=>({m:a[0],on:a[1],dur:a[2],ly:a[3]})); SM.key={pc:0,minor:false}; SM.bpm=SM.recBpm=96; SM.transp=0; SM.voiceBuf=null; SM.lyric=o.map(a=>a[3]).join(''); $('smlyric').value=SM.lyric; smFixBars(true); SM.sel=-1; smRender(); smSave(); smPrewarm();
+    SM.notes=o.map(a=>({m:a[0],on:a[1],dur:a[2],ly:a[3]})); SM.key={pc:0,minor:false}; SM.bpm=SM.recBpm=96; SM.transp=0; SM.voiceBuf=null; SM.lyric=o.map(a=>a[3]).join(''); $('smlyric').value=SM.lyric; SM.curve=[]; SM.pitchRep=null; smFixBars(true); SM.sel=-1; smRender(); smSave(); smPrewarm(); smPitchRender();   /* v159 B9: 지난 녹음의 곡선·음정 점검이 예시에 남던 것 */
     smStatus('예시 멜로디를 넣었어요 — ▶ 노래 듣기를 눌러 보세요. 이제 내 목소리로 녹음해서 바꿔 보세요!','ok'); };
 })();
 
@@ -12938,8 +13091,11 @@ function vbReset(){
 async function vbMic(){
   if(VB.stream)return true;
   const ctx=AC(); if(!ctx)return false; try{ await ctx.resume(); }catch(e){}
-  try{ VB.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}); }
+  let vst;
+  try{ vst=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}); }
   catch(e){ toast('마이크를 쓸 수 없어요 — 주소창 옆 🔒 에서 마이크를 허용해 주세요'); return false; }
+  if(KB.shown!=='vb'||VB.stream){ try{ vst.getTracks().forEach(t=>t.stop()); }catch(e){} return !!VB.stream&&KB.shown==='vb'; }   /* v158: 허락창을 기다리는 사이 화면을 떠났으면 마이크를 바로 놓는다 */
+  VB.stream=vst;
   const src=ctx.createMediaStreamSource(VB.stream), g=ctx.createGain(); g.gain.value=+($('vbsens').value||12); vbGainBase(+g.gain.value); const lim=ctx.createDynamicsCompressor(); lim.threshold.value=-12; lim.ratio.value=8; lim.attack.value=.003; lim.release.value=.15; const an=ctx.createAnalyser(); an.fftSize=2048;
   src.connect(g); g.connect(lim); lim.connect(an); VB.lim=lim;   /* 작은 목소리(v115): 크게 키우고 큰 소리는 눌러 찢어지지 않게 */ VB.src=src; VB.g=g; VB.an=an; VB.buf=new Float32Array(2048); VB.floor=.002; return true;
 }
@@ -13245,7 +13401,7 @@ function vbDraw(dt){
   instUpdate(); $('hinst').onclick=()=>{ if(INST_EVT){ instOpen(); } else instOpen(); };
   $('instx').onclick=()=>{ $('instpop').hidden=true; };
   $('instpwa').onclick=async()=>{ const e=INST_EVT; if(e){ try{ e.prompt(); const r=await e.userChoice; if(r&&r.outcome==='accepted')$('instpop').hidden=true; }catch(x){} INST_EVT=null; $('instgo').hidden=true; } else { $('instalt').open=true; $('instalt').scrollIntoView({block:'center'}); } };
-  $('hbk').onclick=e=>{ e.preventDefault(); $('bksum').innerHTML=bkSummary(); $('bkpop').hidden=false; };
+  $('hbk').onclick=e=>{ e.preventDefault(); $('bksum').innerHTML=bkSummary(); $('bkpop').hidden=false; try{ history.pushState({v:'home'},''); }catch(e){} };
   $('bkx').onclick=()=>{ $('bkpop').hidden=true; }; $('bkpop').onclick=e=>{ if(e.target===$('bkpop'))$('bkpop').hidden=true; };
   $('bkout').onclick=()=>{ const n=bkExport(); $('bksum').innerHTML=bkSummary(); toast('백업 파일을 만들었어요 ('+n+'개 항목)'); };
   $('bkin').onclick=()=>$('bkfile').click();
@@ -13281,7 +13437,7 @@ function vbDraw(dt){
   $('vbskip').onclick=()=>{ VB.intro=0; VB.tut=null; VB.mute=0; $('vbskip').hidden=true; };
   $('vbmenu').onclick=()=>{ VB.duel=null; $('vbend').hidden=true; vbReset(); };
   $('vbset').onclick=()=>vbSetOpen(!VB.setOpen); $('vbsetgo').onclick=()=>vbSetOpen(false);
-  $('vbpause').onclick=()=>{ if(!VB.started||VB.over||VB.setOpen)return; VB.paused=!VB.paused; $('vbpause').textContent=VB.paused?'▶':'⏸'; };
+  $('vbpause').onclick=async()=>{ if(!VB.started||VB.over||VB.setOpen)return; if(VB.paused&&!VB.stream){ if(!(await vbMic()))return; VB.last=performance.now(); } VB.paused=!VB.paused; $('vbpause').textContent=VB.paused?'▶':'⏸'; };
   addEventListener('resize',()=>{ if(KB.shown==='vb')vbSized(); });
 })();
 /* v146(사용자: "게임하는 중에도 환경설정을 바꿀 수 있게 — 마이크 감도가 안 좋으면 고치게") — ⚙ 를 누르면 게임이 멈추고 설정 창이 뜬다. 시작 화면의 설정 칸(.vbopts) 을 그대로 옮겨 와서 같은 값·같은 저장을 쓴다.
@@ -13332,8 +13488,11 @@ function wkHeightOf(volN,pN){ const hi=Math.max(volN,pN||0), lo=Math.min(volN,pN
 async function wkMic(){
   if(WK.stream)return true;
   const ctx=AC(); if(!ctx)return false; try{ await ctx.resume(); }catch(e){}
-  try{ WK.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}); }
+  let wst;
+  try{ wst=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}); }
   catch(e){ toast('마이크를 쓸 수 없어요 — 주소창 옆 🔒 에서 마이크를 허용해 주세요'); return false; }
+  if(KB.shown!=='wk'||WK.stream){ try{ wst.getTracks().forEach(t=>t.stop()); }catch(e){} return !!WK.stream&&KB.shown==='wk'; }
+  WK.stream=wst;
   const src=ctx.createMediaStreamSource(WK.stream), g=ctx.createGain(); g.gain.value=WK_GAIN; const an=ctx.createAnalyser(); an.fftSize=2048;
   src.connect(g); g.connect(an); WK.src=src; WK.g=g; WK.an=an; WK.buf=new Float32Array(2048); WK.floor=.002; return true;
 }
@@ -13640,7 +13799,7 @@ function wkEnter(){ wkLoadCal(); wkSized(); wkReset(); wkSumm(); }
   $('wkcalbtn').onclick=()=>wkStart('tut');
   $('wkmenu').onclick=()=>{ $('wkend').hidden=true; wkReset(); };
   $('wkset').onclick=()=>wkSetOpen(!WK.setOpen); $('wksetgo').onclick=()=>wkSetOpen(false);
-  $('wkpause').onclick=()=>{ if(!WK.started||WK.over||WK.setOpen)return; WK.paused=!WK.paused; $('wkpause').textContent=WK.paused?'▶':'⏸'; WK.last=performance.now(); };
+  $('wkpause').onclick=async()=>{ if(!WK.started||WK.over||WK.setOpen)return; if(WK.paused&&!WK.stream){ if(!(await wkMic()))return; } WK.paused=!WK.paused; $('wkpause').textContent=WK.paused?'▶':'⏸'; WK.last=performance.now(); };
   addEventListener('resize',()=>{ if(KB.shown==='wk')wkSized(); });
 })();
 
@@ -13868,7 +14027,7 @@ function dkEnter(){ const box=$('dkbox'); if(!box.querySelector('.dkkit'))box.in
   const bpm=d=>{ DK.bpm=Math.max(40,Math.min(220,DK.bpm+d)); $('dkbpm').textContent=DK.bpm; try{ localStorage.setItem('konti:dkbpm',String(DK.bpm)); }catch(e){} if(DK.beatOn)dkBeatStart(); };
   $('dkbpmd').onclick=()=>bpm(-5); $('dkbpmu').onclick=()=>bpm(5);
   $('dkbeat').onclick=()=>{ if(DK.beatOn)dkBeatStop(); else dkBeatStart(); };
-  $('dkrec').onclick=dkRecToggle; $('dkplay').onclick=dkPlay; $('dkhome').onclick=()=>goHome(); $('dktogame').onclick=()=>showScreen('dg');
+  $('dkrec').onclick=dkRecToggle; $('dkplay').onclick=dkPlay; $('dkhome').onclick=()=>{ if(history.state&&history.state.v)history.back(); else goHome(); }; $('dktogame').onclick=()=>{ showScreen('dg'); try{ history.replaceState({v:'dg'},''); }catch(e){} };
   $('dkbox').addEventListener('pointerdown',e=>kitDown($('dkbox'),e,dkHit));
   addEventListener('keydown',e=>{ if(KB.shown!=='dk'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return; const k=e.key.toLowerCase(), P=DK_P.find(p=>p[8]===k); if(!P)return;
     const el=document.querySelector('#dkbox .dkp[data-p="'+P[0]+'"]'); const vo={k:P[1],v:.95}; dkHit(P[0],P[1],vo); if(el)kitFx(el,.95); });
@@ -14003,8 +14162,8 @@ function dgEnter(){ DG.lockTry=1; setTimeout(()=>{ try{ if(document.fullscreenEl
   $('dglv').onclick=()=>{ DG.lv=DG.lv==='easy'?'normal':'easy'; $('dglv').textContent=DG.lv==='easy'?'😊 쉬움':'😎 보통'; try{ localStorage.setItem('konti:dglv',DG.lv); }catch(e){} toast(DG.lv==='easy'?'쉬움 — 하이햇은 반주가 쳐 줘요':'보통 — 모든 부품을 직접 쳐요'); dgReset(); };
   $('dgmetro').onclick=()=>{ DG.metro=!DG.metro; $('dgmetro').classList.toggle('on',DG.metro); try{ localStorage.setItem('konti:dgmetro',DG.metro?'1':'0'); }catch(e){} };
   $('dggo').onclick=()=>dgStart(false); $('dglisten').onclick=()=>dgStart(true);
-  $('dgagain').onclick=()=>dgStart(false); $('dgnext').onclick=()=>{ dgSetPat(DG.pat+1); dgStart(false); }; $('dgtoplay').onclick=()=>showScreen('dk');
-  $('dghome').onclick=()=>goHome();
+  $('dgagain').onclick=()=>dgStart(false); $('dgnext').onclick=()=>{ dgSetPat(DG.pat+1); dgStart(false); }; $('dgtoplay').onclick=()=>{ showScreen('dk'); try{ history.replaceState({v:'dk'},''); }catch(e){} };
+  $('dghome').onclick=()=>{ if(history.state&&history.state.v)history.back(); else goHome(); };
   $('dgbox').addEventListener('pointerdown',e=>kitDown($('dgbox'),e,dgHit));
   addEventListener('keydown',e=>{ if(KB.shown!=='dg'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return; const k=e.key.toLowerCase(), P=DK_P.find(p=>p[8]===k);
     if(P){ dgHit(P[0],P[1]); const el=document.querySelector('#dgbox .dkp[data-p="'+P[0]+'"]'); if(el)kitFx(el,.95); }
@@ -14189,10 +14348,14 @@ async function tnStart(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ toast('이 브라우저에서는 마이크를 쓸 수 없어요.'); return; }
   /* 소리 장치는 **누른 직후(제스처 안)** 에 만들고 깨운다 — 마이크 허락창을 거친 뒤에 만들면 폰에서 멈춘 채로 시작한다 */
   const A=window.AudioContext||window.webkitAudioContext; const ctx0=new A(); try{ ctx0.resume(); }catch(e){}
+  TN.ctx=ctx0;   /* v158: 마이크 허락을 기다리는 동안에도 tnStop 이 이 소리 장치를 닫을 수 있게 미리 보관 */
+  let st0;
   try{
-    TN.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
-  }catch(e){ try{ctx0.close();}catch(_){} $('tnsub').textContent='마이크를 쓸 수 없어요 — 주소창의 권한(자물쇠)에서 마이크를 허용해 주세요.'; toast('마이크 권한이 필요해요'); return; }
-  TN.ctx=ctx0; if(TN.ctx.state==='suspended')TN.ctx.resume();
+    st0=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
+  }catch(e){ try{ctx0.close();}catch(_){} if(TN.ctx===ctx0)TN.ctx=null; $('tnsub').textContent='마이크를 쓸 수 없어요 — 주소창의 권한(자물쇠)에서 마이크를 허용해 주세요.'; toast('마이크 권한이 필요해요'); return; }
+  /* 허락창을 기다리는 사이 화면을 떠났거나(또는 tnStop 이 불렸거나) 다른 시작이 끼어들었으면 마이크를 바로 놓는다 */
+  if(KB.shown!=='tn'||TN.ctx!==ctx0||TN.on){ try{ st0.getTracks().forEach(t=>t.stop()); }catch(e){} if(ctx0.state!=='closed'){ try{ ctx0.close().catch(()=>{}); }catch(_){} } if(TN.ctx===ctx0)TN.ctx=null; return; }
+  TN.stream=st0; if(TN.ctx.state==='suspended')TN.ctx.resume();
   TN.src=TN.ctx.createMediaStreamSource(TN.stream); TN.an=TN.ctx.createAnalyser(); TN.an.fftSize=8192; TN.an.smoothingTimeConstant=0;
   TN.gain=TN.ctx.createGain(); TN.gain.gain.value=TN_GAIN[TN.sens]; TN.floor=null; TN.src.connect(TN.gain);
   /* v157: 고른 악기의 음역만 통과시키는 거름망(높은 소리·낮은 소리 깎기) — tnApplyFilter 가 악기마다 값을 정한다 */
