@@ -297,6 +297,11 @@ body.focus #focusout{display:block}
 #toast.show{display:block}
 #toast .tact{position:relative;margin-left:8px;background:var(--ink);color:var(--brass);border:0;border-radius:999px;padding:4px 12px;font:inherit;font-weight:800;cursor:pointer}
 #toast .tact::before{content:"";position:absolute;inset:-8px -6px}
+/* v161: 새 버전 알림 — 하단 배너(작업 방해 없이, 가로폭 넓게·컴팩트) */
+#updbar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:150;display:flex;align-items:center;gap:6px;background:var(--raise);color:var(--paper);border:1.5px solid var(--brass);border-radius:14px;padding:7px 7px 7px 14px;box-shadow:0 8px 28px rgba(0,0,0,.45);font-size:13.5px}
+#updbar .updmsg{flex:1;min-width:0}
+#updbar .updbtn{flex:0 0 auto;border:0;border-radius:999px;background:var(--brass);color:var(--ink);font:800 13.5px inherit;padding:9px 16px;cursor:pointer;min-height:40px}
+#updbar .updclose{flex:0 0 auto;width:40px;height:40px;border:0;border-radius:999px;background:none;color:var(--dim);font-size:15px;cursor:pointer}
 #workbar{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--brass);color:var(--ink);
   padding:8px 14px;font-size:12.5px;font-weight:700;display:none;align-items:center;gap:8px;
   cursor:pointer;border:none;width:100%;text-align:left;font-family:var(--ui)}
@@ -329,7 +334,7 @@ body.focus #focusout{display:block}
 #workbar .spin{border-color:var(--ink);border-top-color:transparent;flex:0 0 auto}
 
 @media print{
-  header,footer,#scrim,#toast,#workbar,#result,.noprint{display:none!important}
+  header,footer,#scrim,#toast,#workbar,#result,#updbar,.noprint{display:none!important}
   body{background:#fff!important;color:#000!important}
   main{padding:0!important}
   .ch{color:#000!important;font-weight:700}
@@ -339,7 +344,7 @@ body.focus #focusout{display:block}
 
 /* ===== 첫 화면 · 건반 연주 ===== */
 html.hm,html.hm body{overflow:hidden;height:100%;overscroll-behavior:none}
-html.hm body>:not(#home):not(#kb):not(#tn):not(#mt):not(#gm):not(#sm):not(#vb):not(#wk):not(#dk):not(#dg):not(#ts):not(#tnpop):not(#instpop):not(#bkpop):not(#toast):not(#errbar):not(script):not(style){display:none!important}
+html.hm body>:not(#home):not(#kb):not(#tn):not(#mt):not(#gm):not(#sm):not(#vb):not(#wk):not(#dk):not(#dg):not(#ts):not(#tnpop):not(#instpop):not(#bkpop):not(#toast):not(#errbar):not(#updbar):not(script):not(style){display:none!important}
 #home{position:fixed;inset:0;height:100vh;height:100dvh;overscroll-behavior:none;touch-action:pan-y;z-index:80;background:var(--ink);display:flex;align-items:flex-start;justify-content:center;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto}
 #home[hidden],#kb[hidden]{display:none}
 #home .hbox{width:min(760px,100%);text-align:center;margin:auto 0}
@@ -1364,7 +1369,7 @@ window.onerror=function(msg,src,ln){
    예) const SCAN_ENDPOINT = "https://konti-scan.내계정.workers.dev";
 */
 const SCAN_ENDPOINT = "";
-const APP_VER = "160";
+const APP_VER = "161";
 /* file:// 나 content:// 로 열면 브라우저가 외부 호출을 막는다(CORS). 미리 알려준다. */
 const LOCAL_FILE = !/^https?:$/.test(location.protocol);
 /* Claude 앱처럼 iframe 안에서 실행 중이면 키 없이도 인식이 통한다. */
@@ -11382,7 +11387,49 @@ function instOpen(){
 }
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); INST_EVT=e; });
 addEventListener('appinstalled',()=>{ INST_EVT=null; instUpdate(); try{ toast('설치됐어요! 홈 화면에서 「하모닉스」를 열어 보세요'); }catch(e){} });
-try{ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+/* v161: 새 버전 알림 — 새 서비스 워커가 활성화되거나(controllerchange·updatefound),
+   서버의 sw.js 판 번호(harmonix-vNNN)가 지금 APP_VER 보다 크면 하단 배너를 띄운다.
+   「새로고침」은 기존 hardReload(서비스 워커·캐시 지우고 다시 받기)로 새 판으로 바꾼다.
+   처음 설치할 때(기존 컨트롤러 없음)는 알리지 않는다. 닫으면 이번 세션엔 같은 판을 다시 알리지 않는다. */
+let updShown=false,updReg=null,updLastCheck=0;
+function updShow(ver){
+  if(updShown)return;
+  const key=String(ver||'new');
+  try{ const d=sessionStorage.getItem('harmonix:upd-dismissed'); if(d===key||d==='new')return; }catch(e){}
+  updShown=true;
+  const bar=document.createElement('div'); bar.id='updbar'; bar.setAttribute('role','status');
+  bar.innerHTML='<span class="updmsg">새 버전이 있어요'+(ver?' <b>v'+ver+'</b>':'')+'</span>'
+    +'<button type="button" class="updbtn">새로고침</button>'
+    +'<button type="button" class="updclose" aria-label="닫기">✕</button>';
+  document.body.appendChild(bar);
+  bar.querySelector('.updbtn').onclick=function(){ this.textContent='받는 중…'; hardReload(); };
+  bar.querySelector('.updclose').onclick=function(){ bar.remove(); updShown=false;
+    try{ sessionStorage.setItem('harmonix:upd-dismissed',key); }catch(e){} };
+}
+function updCheck(){
+  if(!/^https?:$/.test(location.protocol))return;
+  const now=Date.now(); if(now-updLastCheck<60000)return; updLastCheck=now;
+  if(updReg)updReg.update().catch(()=>{});
+  fetch('sw.js?vercheck='+now,{cache:'no-store'})
+    .then(r=>r.ok?r.text():'')
+    .then(t=>{ const m=/harmonix-v(\d+)/.exec(t||''); if(m&&+m[1]>+APP_VER)updShow(m[1]); })
+    .catch(()=>{});
+}
+try{
+  if('serviceWorker' in navigator){
+    const hadController=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(hadController)updShow(); });
+    if(location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(reg=>{
+      updReg=reg;
+      if(reg.waiting&&hadController)updShow();
+      reg.addEventListener('updatefound',()=>{ const w=reg.installing; if(!w)return;
+        w.addEventListener('statechange',()=>{ if(w.state==='installed'&&hadController)updShow(); }); });
+    }).catch(()=>{});
+  }
+}catch(e){}
+setTimeout(updCheck,4000);
+setInterval(updCheck,5*60*1000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden)updCheck(); });
 const LAST_CARD={score:'h-score',kb:'h-kb',tn:'h-tn',mt:'h-mt',ts:'h-ts',sm:'h-sm',vb:'h-vb',wk:'h-wk',gm:'h-gm',dk:'h-dk',dg:'h-dg'};
 function markLast(){ try{ const w=localStorage.getItem('konti:last'); document.querySelectorAll('#home .hcard.last').forEach(e=>e.classList.remove('last')); const el=w&&LAST_CARD[w]&&document.getElementById(LAST_CARD[w]); if(el)el.classList.add('last'); }catch(e){} }
 function showScreen(which){
