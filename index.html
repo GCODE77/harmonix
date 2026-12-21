@@ -1063,7 +1063,7 @@ button.on,[aria-pressed="true"]{box-shadow:0 0 0 2px color-mix(in srgb,var(--bra
   <div id="kbstaff" aria-label="연주한 음이 적히는 악보"></div>
   <div id="kbmap" aria-label="전체 건반 — 밀어서 이동"><div id="kbmapwin"></div></div>
   <div id="kbkeys"><div id="kbroll"></div></div>
-  <div id="kbhint">건반을 누르면 위 악보에 바로 적혀요 · 위 작은 막대를 밀면 더 많은 건반 · 「건반 돌리기」로 가로로 눕혀 보세요</div>
+  <div id="kbhint">건반을 누르면 위 악보에 바로 적혀요(음표 길이는 다음 음까지 간격으로 적어요) · 위 작은 막대를 밀면 더 많은 건반 · 「건반 돌리기」로 가로로 눕혀 보세요</div>
   <div id="kbrecpop" hidden role="dialog" aria-label="내 녹음 목록"><div class="kbpopcard"><div class="kbpophead"><b>내 녹음</b><button class="btn sq" id="kbrecpopx" type="button" aria-label="닫기">✕</button></div><div id="kbrecpopbody"></div></div></div>
   <div id="kbpop" hidden role="dialog" aria-label="악기 고르기"><div class="kbpopcard"><div class="kbpophead"><b>악기 고르기</b><button class="btn sq" id="kbpopx" type="button" aria-label="닫기">✕</button></div><div id="kbpopbody"></div></div></div>
 </div>
@@ -1364,7 +1364,7 @@ window.onerror=function(msg,src,ln){
    예) const SCAN_ENDPOINT = "https://konti-scan.내계정.workers.dev";
 */
 const SCAN_ENDPOINT = "";
-const APP_VER = "159";
+const APP_VER = "160";
 /* file:// 나 content:// 로 열면 브라우저가 외부 호출을 막는다(CORS). 미리 알려준다. */
 const LOCAL_FILE = !/^https?:$/.test(location.protocol);
 /* Claude 앱처럼 iframe 안에서 실행 중이면 키 없이도 인식이 통한다. */
@@ -11241,7 +11241,7 @@ let KB_UI_T=0;
 function kbUiSoon(){ if(KB_UI_T)return; KB_UI_T=setTimeout(()=>{ KB_UI_T=0; try{ kbRecUI(); if(KB.rec.staff&&KB.shown==='kb')kbRenderStaff(); }catch(e){} },90); }
 /* 누르고 있는 음의 길이를 눈에 보이게 — 누르는 동안 80ms 마다 막대를 늘리고, 박 길이(♪→♩→𝅗𝅥…)가 바뀌는 순간에만 악보를 다시 그린다(무거우니까) */
 let KB_HOLD_T=0, KB_HOLD_SIG='';
-function kbHeldSig(){ const R=KB.rec; if(!R.on)return null; const spb=kbSpb(), now=kbNow()-R.t0; let sig='',any=false; for(const n of R.notes){ if(n.k==='n'&&n.t1==null){ any=true; sig+=kbSnapDur(Math.max(.25,(now-n.t0)/spb))+','; } } return any?sig:null; }
+function kbHeldSig(){ const R=KB.rec; if(!R.on)return null; const spb=kbSpb(), now=kbNow()-R.t0; let sig='',any=false; for(const n of R.notes){ if(n.k==='n'&&n.t1==null){ any=true; sig+=kbDurFromHeld(Math.max(.25,(now-n.t0)/spb))+','; } } return any?sig:null; }
 function kbHoldTick(){
   const sig=kbHeldSig(); if(sig==null){ clearInterval(KB_HOLD_T); KB_HOLD_T=0; KB_HOLD_SIG=''; return; }
   if(KB.shown!=='kb'||!KB.rec.staff)return;
@@ -11526,9 +11526,9 @@ function kbClick(at,strong){
   o.connect(g); g.connect(ctx.destination); o.start(at); o.stop(at+.06);
 }
 /* 박마다 소리를 미리 예약한다(setInterval 은 흔들리므로 25ms 마다 앞 120ms 치만 예약) */
-function kbMetroStart(t0perf,beatsBefore){
+function kbMetroStart(t0perf,beatsBefore,startK){
   kbMetroStop(); const R=KB.rec, ctx=AC(); if(!ctx||!R.metro)return;
-  const spb=kbSpb(); let k=-(beatsBefore||0);
+  const spb=kbSpb(); let k=(startK!=null?startK:-(beatsBefore||0));
   const perf2ctx=p=>ctx.currentTime+(p-kbNow())/1000;
   R.metT=setInterval(()=>{
     while(true){ const p=t0perf+k*spb; if(perf2ctx(p)>ctx.currentTime+.12)break;
@@ -11569,7 +11569,7 @@ function kbCapture(el,vel){
   if(!R.on){
     if(!R.staff||KB.shown!=='kb')return null;
     /* 악보 기입을 켜 두고 건반을 누르면 첫 음에서 저절로 시작한다 — 첫 음이 1마디 1박이다 */
-    if(!R.notes.length||R.autoDone){ R.notes=[]; R.autoDone=false; R.on=true; R.auto=true; R.t0=kbNow(); R.timer=setInterval(()=>{ kbRecUI(); kbRenderStaff(); },400); kbPosStart(); }
+    if(!R.notes.length||R.autoDone){ R.notes=[]; R.autoDone=false; R.on=true; R.auto=true; R.t0=kbNow(); if(R.metro)kbMetroStart(R.t0,0); R.timer=setInterval(()=>{ kbRecUI(); kbRenderStaff(); },400); kbPosStart(); }
     else return null;
   }
   const t=kbNow()-R.t0; if(t<-40)return null;      // 카운트인 동안 누른 것은 적지 않는다
@@ -11609,21 +11609,56 @@ function kbPlay(){
   if(KB.beat.pat!=='none')kbBeatStart(kbNow()+180,true);
   R.play={bus,timers,t0:kbNow()+180,dur:kbRecDur(R.notes)}; timers.push(setTimeout(()=>{ if(KB.rec.play&&KB.rec.play.bus===bus)kbPlayStop(); },end*1000+400)); kbRecUI(); kbPosStart();
 }
-/* ===== 박자에 맞추기 ===== */
+/* ===== 박자에 맞추기 (v160) =====
+   ★ 음표 길이는 **손가락을 누른 시간**이 아니라 **다음 음이 시작될 때까지의 간격**으로 적는다.
+   피아노는 박자에 맞춰 쳐도 손가락을 일찍 떼는 게 보통이라(4분음표를 0.4박만 누름),
+   누른 시간만 재면 4분음표가 8분음표로, 8분음표가 16분음표로 한 단계씩 짧게 적혔다(사용자 신고).
+   규칙: ① 시작은 1/16박 격자로 맞춘다. ② 다음 음까지 간격의 35% 이상 누르고 있었거나
+   뗀 뒤 틈이 0.5박 이하면 그 간격 전체를 음표 길이로 본다. ③ 아주 짧게 치고 오래 쉬면
+   짧은 음표 + 쉼표로 적는다. ④ 마지막 음은 앞 간격과 비슷하면 앞 간격 길이로,
+   아니면 누른 시간을 조금 올려 잡아(58% 기준) 판정한다. ⑤ 화음 음을 길게 끌면 그대로 둔다. */
 const kbQ=x=>Math.round(x*4)/4;
 function kbSnapDur(d){ let b=KB_DUR[KB_DUR.length-1],e=1e9; for(const v of KB_DUR){ const g=Math.abs(Math.log(Math.max(.1,d)/v)); if(g<e){e=g;b=v;} } return b; }
+function kbDurFromHeld(d){ for(const v of KB_DUR)if(d>=v*.58)return v; return .25; }
 function kbPieces(len){ const out=[]; let l=len+1e-6; for(const v of KB_DUR){ while(l>=v-1e-6){ out.push(v); l-=v; } } return out; }
 function kbQuant(){
   const R=KB.rec, spb=kbSpb(), now=kbNow()-R.t0;
-  const items=R.notes.filter(n=>n.k==='n').map(n=>({m:n.m,on:kbQ(n.t0/spb),dur:kbSnapDur(Math.max(.25,((n.t1==null?now:n.t1)-n.t0)/spb)),held:n.t1==null,t0ms:n.t0,len:n.t1==null?Math.max(0,(now-n.t0)/spb):0}));
-  items.sort((a,b)=>a.on-b.on||b.m-a.m); return items;
+  const items=R.notes.filter(n=>n.k==='n').map(n=>({m:n.m,on:kbQ(n.t0/spb),heldB:Math.max(0,((n.t1==null?now:n.t1)-n.t0)/spb),held:n.t1==null,t0ms:n.t0,len:n.t1==null?Math.max(0,(now-n.t0)/spb):0}));
+  items.sort((a,b)=>a.on-b.on||b.m-a.m);
+  const onsets=[...new Set(items.map(i=>i.on))].sort((a,b)=>a-b);
+  for(const it of items){
+    const nx=onsets.find(o=>o>it.on+1e-6), I=nx==null?null:nx-it.on;
+    let dur;
+    if(it.held)dur=kbDurFromHeld(Math.max(.25,it.heldB));
+    else if(I==null){ const pi=onsets.indexOf(it.on), prev=pi>0?it.on-onsets[pi-1]:null;
+      dur=(prev&&it.heldB>=prev*.35&&it.heldB<=prev*1.05)?prev:kbDurFromHeld(it.heldB); }
+    else if(it.heldB>=I+.75&&it.heldB>=1.5)dur=kbDurFromHeld(it.heldB);   // 화음·베이스를 길게 끄는 음
+    else if(it.heldB>=I*.35||I-it.heldB<=.5)dur=I;
+    else dur=Math.min(I,kbDurFromHeld(it.heldB));                          // 짧게 치고 쉰 자리 → 쉼표가 남는다
+    it.dur=Math.max(.25,Math.round(dur*4)/4);
+  }
+  return items;
+}
+/* 큰보표에 그릴 조각: 마디선을 넘는 음은 마디마다 잘라 붙임줄로 잇고,
+   음 사이 빈 자리는 쉼표로 적는다(예전엔 쉼표가 아예 안 그려졌다). */
+function kbStaffPieces(items,bpb){
+  const notes=[], rests=[];
+  const split=(on,len,fn)=>{ let pos=on,left=len;
+    while(left>1e-6){ const room=bpb-(pos%bpb), take=Math.min(left,room<1e-6?bpb:room);
+      for(const p of kbPieces(take)){ fn(pos,p); pos+=p; } left-=take; } };
+  for(const it of items){ const mine=[];
+    split(it.on,it.dur,(pos,p)=>mine.push({m:it.m,on:pos,dur:p,held:it.held&&pos===it.on,t0ms:it.t0ms,len:it.len,tieNext:false}));
+    mine.forEach((x,i)=>{ x.tieNext=i<mine.length-1; notes.push(x); }); }
+  const top=kbMelody(items); let pos=0;
+  for(const n of top){ if(n.on>pos+1e-6)split(pos,n.on-pos,(p,d)=>rests.push({on:p,dur:d}));
+    pos=Math.max(pos,n.on+n.dur); }
+  return {notes,rests};
 }
 /* 같은 순간의 음 중 맨 위만 멜로디로 — 사진 인식 경로(소프라노만)와 같은 규칙. 겹치는 부분은 다음 음 앞에서 자른다. */
 function kbMelody(items){
   const top=[]; for(const it of items){ const L=top[top.length-1]; if(L&&Math.abs(L.on-it.on)<1e-6){ if(it.m>L.m){ top[top.length-1]=Object.assign({},it); } } else top.push(Object.assign({},it)); }
-  for(let i=0;i<top.length;i++){ const nx=top[i+1]; if(!nx)continue; const gap=nx.on-(top[i].on+top[i].dur);
-    if(gap<-1e-6)top[i].dur=Math.max(.25,nx.on-top[i].on);                       // 겹침은 다음 음 앞에서 자른다
-    else if(gap>1e-6&&gap<=.5+1e-6)top[i].dur=kbSnapDur(nx.on-top[i].on); }       // 살짝 뜬 틈은 앞 음을 늘여 메운다(레가토로 친 손은 늘 조금 뜬다)
+  for(let i=0;i<top.length;i++){ const nx=top[i+1]; if(!nx)continue;
+    if(top[i].on+top[i].dur>nx.on+1e-6)top[i].dur=Math.max(.25,nx.on-top[i].on); }  // 겹침은 다음 음 앞에서 자른다(길이 판정은 kbQuant 가 끝냈다)
   return top;
 }
 function kbBars(top){
@@ -11701,8 +11736,11 @@ function kbRenderStaff(){
   svg+='<text x="12" y="'+(TB+4*gap+4)+'" font-size="'+(gap*5.4)+'" fill="'+C+'" font-family="Segoe UI Symbol,Noto Music,Apple Symbols,serif">𝄞</text>';
   if(BASS)svg+='<text x="14" y="'+(BB+3*gap+3)+'" font-size="'+(gap*3.7)+'" fill="'+C+'" font-family="Segoe UI Symbol,Noto Music,Apple Symbols,serif">𝄢</text>';
   for(let b=0;b<=bars;b++){ const x=left+b*bpb*pxb; svg+='<line x1="'+x+'" x2="'+x+'" y1="'+TB+'" y2="'+END+'" stroke="'+C+'" opacity="'+(b?.5:.0)+'"/>'; if(b<bars)svg+='<text x="'+(x+3)+'" y="'+(TB-14)+'" font-size="10" fill="var(--dim)">'+(b+1)+'</text>'; }
+  const disp=kbStaffPieces(items,bpb);
+  for(const r of disp.rests){ const RD=noteDur(r.dur);
+    svg+=restGlyph(left+r.on*pxb+10,TB+4*gap,2*gap,RD.v,C,RD.dots); }
   const used={};
-  for(const it of items){
+  for(const it of disp.notes){
     const {s,acc}=stepOf(it.m), treble=it.m>=60, y=treble?yTre(s):yBas(s);
     let x=left+it.on*pxb+10; const kk=(treble?'t':'b')+s+'@'+it.on; if(used[kk])x+=0; // 같은 음 겹침은 그대로
     // 이웃한 칸의 음(2도)은 머리가 겹치므로 옆으로 비킨다
@@ -11721,6 +11759,8 @@ function kbRenderStaff(){
       const fl=it.dur<=.25?2:(it.dur<=.75?1:0);
       for(let f=0;f<fl;f++){ const fy=sy2+(stemUp?1:-1)*f*gap*.7; svg+='<path d="M'+sx+' '+fy+' q'+gap*1.2+' '+(stemUp?gap*.8:-gap*.8)+' '+gap*.5+' '+(stemUp?gap*1.8:-gap*1.8)+'" fill="none" stroke="'+C+'" stroke-width="1.5"/>'; } }
     if([1.5,3,.75].includes(it.dur))svg+='<circle cx="'+(x+gap*1.0)+'" cy="'+(y+(Math.round((y-TB)/gap*2)%2===0?-gap*.5:0))+'" r="1.7" fill="'+C+'"/>';
+    if(it.tieNext){ const nx=left+(it.on+it.dur)*pxb+10, ty=y-gap*.85;
+      svg+='<path d="M'+(x+gap*.7)+' '+ty+' Q'+((x+nx)/2)+' '+(ty-gap*.75)+' '+(nx-gap*.7)+' '+ty+'" fill="none" stroke="'+C+'" stroke-width="1.4"/>'; }
   }
   KB.stf={left,pxb,y1:TB-8,y2:END+8};
   { const x=left+nowB*pxb; svg+='<line id="kbph" x1="'+x+'" x2="'+x+'" y1="'+(TB-8)+'" y2="'+(END+8)+'" stroke="var(--ribbon)" stroke-width="2.5" opacity="'+((R.on||R.play)?'.9':'0')+'"/>'; }
@@ -11736,7 +11776,7 @@ function kbRenderStaff(){
   $('kbclr').onclick=()=>{ if(R.on)kbRecStop(true); kbPlayStop(); R.notes=[]; R.autoDone=false; kbRecUI(); kbRenderStaff(); };
   $('kbmetro').onclick=()=>{ R.metro=!R.metro; $('kbmetro').classList.toggle('on',R.metro); if(R.on){ if(R.metro)kbMetroStart(R.t0,0); else kbMetroStop(); } };
   $('kbstf').onclick=()=>{ R.staff=!R.staff; $('kbstf').classList.toggle('on',R.staff); $('kbstaff').hidden=!R.staff; kbRenderStaff(); kbBuild(); };
-  $('kbbpm').oninput=e=>{ const v=+e.target.value; if(v>=30&&v<=300){ R.bpm=v; kbRenderStaff(); if(R.on&&R.metro)kbMetroStart(R.t0,0); } };
+  $('kbbpm').oninput=e=>{ const v=+e.target.value; if(v>=30&&v<=300){ R.bpm=v; kbRenderStaff(); if(R.on&&R.metro)kbMetroStart(R.t0,0,Math.ceil((kbNow()-R.t0)/kbSpb())); } };  /* v160: 녹음 중 BPM 을 바꾸면 다음 박부터 새 빠르기로 — 예전엔 첫 박부터 다시 세어 박이 튀었다 */
   $('kbsend').onclick=kbSend; $('kbmidi').onclick=kbSaveMidi;
   $('kbmetro').classList.toggle('on',R.metro); kbRecUI();
 })();

@@ -40,6 +40,20 @@ export default async function kbrecTest(){
     // 7) 재생선
     KB.rec.notes=[mk(60,0,400),mk(64,500,900)]; kbRecUI(); kbRenderStaff();
     ok('큰보표에 재생선(#kbph)이 있다',!!document.getElementById('kbph'));
+    // 7-1) 음표 길이 판정(v160): 누른 시간이 아니라 다음 음까지 간격으로 적는다
+    const q=(bpm,arr)=>{ KB.rec.bpm=bpm; KB.rec.on=false;
+      KB.rec.notes=arr.map(a=>mk(a[0],a[1],a[2])); return kbQuant().map(i=>i.dur); };
+    ok('BPM60 4분음표(손 0.4박) → 4분음표',JSON.stringify(q(60,[[60,0,400],[62,1000,1400],[64,2000,2400],[65,3000,3400]]))==='[1,1,1,1]');
+    ok('BPM120 8분음표 연속(손 0.35박) → 8분음표',JSON.stringify(q(120,[[60,0,175],[62,250,425],[64,500,675],[65,750,925]]))==='[0.5,0.5,0.5,0.5]');
+    ok('BPM90 2분음표(손 1.2박) → 2분음표',JSON.stringify(q(90,[[60,0,800],[62,1333,2133]]))==='[2,2]');
+    ok('점4분+8분+4분',JSON.stringify(q(90,[[60,0,667],[62,1000,1200],[64,1333,1733]]))==='[1.5,0.5,1]');
+    ok('짧게 치고 쉬면 쉼표 자리 남음(16분+쉼표)',q(120,[[60,0,100],[62,500,700]])[0]===0.25);
+    ok('온음표(손 3박) → 온음표',JSON.stringify(q(60,[[60,0,3000]]))==='[4]');
+    { KB.rec.bpm=120; KB.rec.notes=[mk(60,1500,2300),mk(62,2500,2700)];
+      const pcs=kbStaffPieces(kbQuant(),4);
+      ok('마디 넘는 음은 잘라 붙임줄',pcs.notes[0].dur===1&&pcs.notes[0].tieNext===true&&pcs.notes[1].on===4,pcs.notes); }
+    { KB.rec.bpm=120; KB.rec.notes=[mk(60,0,100),mk(62,500,700)];
+      ok('빈 자리는 쉼표 조각으로',kbStaffPieces(kbQuant(),4).rests.length>0); }
     // 8) 튜너 악기 목록
     for(const k of ['violin','viola','cello','bass5','uke','mandolin','banjo','guitar7','dbass']){
       TN.pre=k; tnStrings();
