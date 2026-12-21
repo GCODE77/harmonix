@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#131A23">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=158">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=158">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=159">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=159">
 <link rel="manifest" href="manifest.json">
 <!-- v150: 링크 공유(카카오톡·메신저) 미리보기 — 새 아이콘. 주소 끝 ?v= 는 메신저가 예전 그림을 기억하지 않게 판마다 올린다 -->
 <meta property="og:type" content="website">
@@ -17,10 +17,10 @@
 <meta property="og:title" content="하모닉스 — 악보·건반·튜너·게임">
 <meta property="og:description" content="악보 사진을 연주로, 건반·튜너·메트로놈·드럼, 노래하는 새·폴짝 산책 게임까지">
 <meta property="og:url" content="https://gcode77.github.io/harmonix/">
-<meta property="og:image" content="https://gcode77.github.io/harmonix/icon-512.png?v=158">
+<meta property="og:image" content="https://gcode77.github.io/harmonix/icon-512.png?v=159">
 <meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://gcode77.github.io/harmonix/icon-512.png?v=158">
+<meta name="twitter:image" content="https://gcode77.github.io/harmonix/icon-512.png?v=159">
 <meta name="apple-mobile-web-app-title" content="하모닉스">
 <title>하모닉스 — 악보·건반·튜너·메트로놈</title>
 <style>
@@ -910,6 +910,36 @@ select{min-height:38px}
 :focus-visible{outline:3px solid var(--gold2,#f0b95e);outline-offset:2px}
 input:focus-visible,select:focus-visible{outline-offset:1px}
 </style>
+
+<style id="uiux159">
+/* v159 UI·UX·IX: 첫 화면 목적, 눌림 반응, 선택 상태, 여는 중 표시 */
+#home .hsub{margin:-4px auto 10px;color:var(--dim);font-size:14px;line-height:1.45;word-break:keep-all}
+#home .hsub b{color:var(--paper)}
+#home .hsteps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 auto 14px}
+#home .hsteps span{border:1px solid var(--line);background:var(--raise);color:var(--dim);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700}
+#home .hsteps b{color:var(--brass)}
+#h-score{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset,0 8px 24px rgba(0,0,0,.22)}
+button{transition:transform .08s ease,background .15s,color .15s,border-color .15s,box-shadow .15s,opacity .15s}
+button:not(:disabled):active,.ix-pressed{transform:scale(.97)!important}
+.hcard:not(:disabled):active{transform:scale(.985)!important}
+button.on,[aria-pressed="true"]{box-shadow:0 0 0 2px color-mix(in srgb,var(--brass) 55%,transparent)}
+.btn:disabled{opacity:.45}
+#ixbusy{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(10,14,20,.45);backdrop-filter:blur(2px)}
+#ixbusy.show{display:flex}
+#ixbusy .box{background:var(--raise);color:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-weight:800;display:flex;gap:10px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+#ixbusy .spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brass);animation:ixspin .7s linear infinite}
+@keyframes ixspin{to{transform:rotate(360deg)}}
+#toast{box-shadow:0 10px 28px rgba(0,0,0,.35);font-size:13px}
+@media (max-width:520px){
+ #home{padding-left:10px;padding-right:10px}
+ #home .hsub{font-size:13px;margin-bottom:8px}
+ #home .hsteps{margin-bottom:10px;gap:4px}
+ #home .hsteps span{padding:4px 8px;font-size:11.5px}
+ .btn{min-height:40px}
+ nav .btn,.seg button{min-height:46px}
+}
+@media (prefers-reduced-motion:reduce){button{transition:none}#ixbusy .spin{animation:none}}
+</style>
 </head>
 <body>
 
@@ -972,7 +1002,7 @@ input:focus-visible,select:focus-visible{outline-offset:1px}
 </div></div>
 <div id="home">
   <div class="hbox">
-    <button class="hinst" id="hinst" type="button" aria-label="홈 화면에 추가해서 앱처럼 쓰기">📲 앱 설치</button><button class="hfs" id="hfs" type="button" aria-label="전체화면 자동으로 켜기/끄기" title="전체화면 자동">⛶</button><div class="hhead"><img class="hicon" src="icon-192.png?v=158" alt="" width="84" height="84"><div class="hlogo">하모닉스</div></div>
+    <button class="hinst" id="hinst" type="button" aria-label="홈 화면에 추가해서 앱처럼 쓰기">📲 앱 설치</button><button class="hfs" id="hfs" type="button" aria-label="전체화면 자동으로 켜기/끄기" title="전체화면 자동">⛶</button><div class="hhead"><img class="hicon" src="icon-192.png?v=159" alt="" width="84" height="84"><div class="hlogo">하모닉스</div></div><p class="hsub"><b>악보 사진을 찍으면</b> 조옮김·반주까지 바로 연주할 수 있어요.</p><div class="hsteps" aria-label="사용 순서"><span><b>1</b> 악보 사진</span><span><b>2</b> 키 맞추기</span><span><b>3</b> 반주 재생</span></div>
     <div class="hcards">
       <h2 class="hgrp">악보 · 연주</h2>
       <button class="hcard game" id="h-score" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg1" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#f9c05a"/><stop offset="1" stop-color="#d9702a"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg1)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="36" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M70 14h46l14 14v58H70z" fill="#fff8ec"/><path d="M116 14v14h14" fill="#f1dfbe"/><g stroke="#bfa985" stroke-width="1.1"><line x1="80" x2="122" y1="32" y2="32"/><line x1="80" x2="122" y1="37" y2="37"/><line x1="80" x2="122" y1="42" y2="42"/><line x1="80" x2="122" y1="47" y2="47"/><line x1="80" x2="122" y1="52" y2="52"/></g><ellipse cx="88" cy="47" rx="3.8" ry="2.9" fill="#1f2742" stroke="none" transform="rotate(-20 88 47)"/><line x1="91.4" y1="46.5" x2="91.4" y2="34" stroke="#1f2742" stroke-width="1.5"/><ellipse cx="99" cy="42" rx="3.8" ry="2.9" fill="#1f2742" stroke="none" transform="rotate(-20 99 42)"/><line x1="102.4" y1="41.5" x2="102.4" y2="29" stroke="#1f2742" stroke-width="1.5"/><ellipse cx="110" cy="37" rx="3.8" ry="2.9" fill="#ff6b5e" stroke="none" transform="rotate(-20 110 37)"/><line x1="113.4" y1="36.5" x2="113.4" y2="24" stroke="#ff6b5e" stroke-width="1.5"/><g stroke="none" fill="#e4d6bc"><rect x="80" y="62" width="40" height="4" rx="2"/><rect x="80" y="71" width="30" height="4" rx="2"/></g><circle cx="134" cy="74" r="12" fill="#ffcf4a"/><g stroke="none" fill="#1f2742"><rect x="127" y="70" width="14" height="10" rx="2"/><rect x="130.5" y="67.5" width="6" height="3" rx="1"/></g><circle cx="134" cy="75" r="3" fill="#ffcf4a" stroke="none"/></g></svg><span><b>악보 연주</b><br><small>악보 사진을 악보로 바꾸고 반주와 함께 연주해요</small></span></button>
@@ -1334,7 +1364,7 @@ window.onerror=function(msg,src,ln){
    예) const SCAN_ENDPOINT = "https://konti-scan.내계정.workers.dev";
 */
 const SCAN_ENDPOINT = "";
-const APP_VER = "157";
+const APP_VER = "159";
 /* file:// 나 content:// 로 열면 브라우저가 외부 호출을 막는다(CORS). 미리 알려준다. */
 const LOCAL_FILE = !/^https?:$/.test(location.protocol);
 /* Claude 앱처럼 iframe 안에서 실행 중이면 키 없이도 인식이 통한다. */
@@ -15011,6 +15041,31 @@ function tsOpenScore(){
   for(const id of ['tsparts','tsvocal','tsmeter','tsgrid']){ try{ const v=localStorage.getItem('konti:'+id); if(v!=null)$(id).value=v; }catch(e){} $(id).onchange=e=>{ try{ localStorage.setItem('konti:'+id,e.target.value); }catch(_){} }; }
   // 화면에 파일을 끌어 놓아도 된다(PC)
   const box=$('ts'); box.addEventListener('dragover',e=>{ e.preventDefault(); }); box.addEventListener('drop',e=>{ e.preventDefault(); const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; if(f)tsSetFile(f); });
+})();
+</script>
+
+<div id="ixbusy" role="status" aria-live="polite"><div class="box"><span class="spin"></span><span id="ixbusytext">여는 중…</span></div></div>
+<script>
+/* v159 IX: 모든 버튼에 즉시 눌림 반응, 홈 카드 여는 중 표시와 중복 탭 방지 */
+(function(){
+  var busy=document.getElementById('ixbusy'), bt=document.getElementById('ixbusytext'), timer=null;
+  function syncPressed(el){ if(el&&el.classList) el.setAttribute('aria-pressed', el.classList.contains('on')?'true':'false'); }
+  document.querySelectorAll('button.on,button:not(.on)').forEach(function(b){ if(b.classList.contains('btn')||b.closest('.seg,.ptabs')) syncPressed(b); });
+  document.addEventListener('pointerdown',function(e){
+    var b=e.target.closest&&e.target.closest('button'); if(!b||b.disabled)return;
+    b.classList.add('ix-pressed');
+    try{ if(navigator.vibrate) navigator.vibrate(8); }catch(_){}
+    setTimeout(function(){b.classList.remove('ix-pressed'); syncPressed(b);},160);
+  },{passive:true});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button'); if(!b)return;
+    setTimeout(function(){syncPressed(b);},0);
+    if(b.classList.contains('hcard')){
+      var name=(b.querySelector('b')||{}).textContent||'화면';
+      bt.textContent=name+' 여는 중…'; busy.classList.add('show');
+      clearTimeout(timer); timer=setTimeout(function(){busy.classList.remove('show');},650);
+    }
+  },true);
 })();
 </script>
 </body>
