@@ -1082,6 +1082,9 @@ button.on,[aria-pressed="true"]{box-shadow:0 0 0 2px color-mix(in srgb,var(--bra
     <button class="btn rec" id="dkrec" type="button">● 녹음</button>
     <button class="btn" id="dkplay" type="button" disabled>▶ 듣기</button>
     <button class="btn game" id="dktogame" type="button">🎮 게임으로 연습</button>
+    <button class="btn" id="dkfill" type="button">🎉 필인!</button>
+    <button class="btn" id="dkshake" type="button">📳 흔들기 크래시</button>
+    <button class="btn" id="dkspark" type="button">✨ 반짝이 켜기</button>
   </div>
   <div class="kitbox" id="dkbox">
     <div id="dkinfo" class="kitinfo"></div>
@@ -14101,8 +14104,31 @@ const DR_KINDS=['kick','snare','rim','hatc','hato','tomh','tomm','toml','crash',
 const drStepMs=(bpm)=>60000/bpm/4;
 /* ---------- 🥁 드럼 연주 ---------- */
 const DK={pat:'rock',bpm:90,beatOn:false,beatT:null,beatS:0,beatO:0,rec:{on:false,t0:0,ev:[]},playT:[],playing:false,hits:0};
+/* v162 심벌 재미: 필인 버튼 · 흔들기 크래시 · 반짝이 · 연속 타격 응원 */
+DK.spark=false; DK.combo=0; DK.comboT=0;
+function dkSparkle(n){ if(!DK.spark)return; const box=$('dkbox'); if(!box)return;
+  for(let i=0;i<(n||14);i++){ const s=document.createElement('span'); s.textContent=['✨','⭐','🎵','💫'][i%4];
+    s.style.cssText='position:absolute;pointer-events:none;z-index:9;font-size:'+(14+Math.random()*16)+'px;left:'+(8+Math.random()*84)+'%;top:'+(10+Math.random()*55)+'%;transition:all .9s ease-out;opacity:1';
+    box.appendChild(s); requestAnimationFrame(()=>{ s.style.transform='translateY(-46px) rotate('+(Math.random()*70-35)+'deg)'; s.style.opacity='0'; });
+    setTimeout(()=>s.remove(),950); } }
+function dkFill(){ const t0=performance.now()+60, sm=drStepMs(Math.max(70,DK.bpm));
+  const seqs=[['tomh','tomm','toml','snare','crash'],['snare','snare','tomh','tomm','toml','crash'],['kick','snare','splash','snare','crash'],['toml','toml','tomm','tomh','crash','splash']];
+  const seq=seqs[Math.floor(Math.random()*seqs.length)];
+  seq.forEach((k,i)=>{ drSound(k,k==='crash'?1:.85,t0+i*sm); setTimeout(()=>{ const el=document.querySelector('#dkbox .dkp[data-p="'+(DG_RING[k]||k)+'"]'); if(el)kitFx(el,.9); },i*sm); });
+  setTimeout(()=>dkSparkle(22),seq.length*sm); if(navigator.vibrate)navigator.vibrate([30,40,60]); }
+function dkShakeToggle(){ if(DK.shakeOn){ removeEventListener('devicemotion',DK.shakeFn); DK.shakeOn=false; $('dkshake').textContent='📳 흔들기 크래시'; toast('흔들기 껐어요'); return; }
+  const start=()=>{ DK.shakeOn=true; let last=0; DK.shakeFn=e=>{ if(KB.shown!=='dk')return; const a=e.accelerationIncludingGravity; if(!a)return;
+      const m=Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2); const now=performance.now();
+      if(m>26&&now-last>650){ last=now; drSound('crash',Math.min(1,m/42),now); dkSparkle(18); if(navigator.vibrate)navigator.vibrate(70);
+        const el=document.querySelector('#dkbox .dkp[data-p="crashL"]'); if(el)kitFx(el,1); } };
+    addEventListener('devicemotion',DK.shakeFn); $('dkshake').textContent='📳 흔들기 끄기'; toast('폰을 흔들면 크래시 심벌이 울려요!'); };
+  if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission)DeviceMotionEvent.requestPermission().then(r=>{ if(r==='granted')start(); else toast('흔들기 권한이 필요해요'); }).catch(()=>toast('이 기기에서는 흔들기를 못 써요'));
+  else start(); }
 function dkHit(id,kind,vo){
   vo=vo||{k:kind,v:.95}; drSound(vo.k,vo.v,performance.now()); DK.hits++;
+  const nowC=performance.now(); DK.combo=(nowC-DK.comboT<900)?DK.combo+1:1; DK.comboT=nowC;
+  if(['crash','splash','ride','hato'].includes(vo.k))dkSparkle(vo.k==='crash'?20:10);
+  if(DK.combo===16)toast('🔥 16연속! 손이 빨라요'); else if(DK.combo===32)toast('👑 32연속! 드럼 마스터'); else if(DK.combo===64)toast('🚀 64연속!! 전설이에요');
   if(DK.rec.on)DK.rec.ev.push({t:performance.now()-DK.rec.t0,id,k:vo.k,v:vo.v});
   const h=$('dkhint'); if(h&&!h.hidden)h.hidden=true;
 }
@@ -14144,6 +14170,8 @@ function dkEnter(){ const box=$('dkbox'); if(!box.querySelector('.dkkit'))box.in
   const bpm=d=>{ DK.bpm=Math.max(40,Math.min(220,DK.bpm+d)); $('dkbpm').textContent=DK.bpm; try{ localStorage.setItem('konti:dkbpm',String(DK.bpm)); }catch(e){} if(DK.beatOn)dkBeatStart(); };
   $('dkbpmd').onclick=()=>bpm(-5); $('dkbpmu').onclick=()=>bpm(5);
   $('dkbeat').onclick=()=>{ if(DK.beatOn)dkBeatStop(); else dkBeatStart(); };
+  $('dkfill').onclick=dkFill; $('dkshake').onclick=dkShakeToggle;
+  $('dkspark').onclick=()=>{ DK.spark=!DK.spark; $('dkspark').textContent=DK.spark?'✨ 반짝이 끄기':'✨ 반짝이 켜기'; if(DK.spark)dkSparkle(24); };
   $('dkrec').onclick=dkRecToggle; $('dkplay').onclick=dkPlay; $('dkhome').onclick=()=>{ if(history.state&&history.state.v)history.back(); else goHome(); }; $('dktogame').onclick=()=>{ showScreen('dg'); try{ history.replaceState({v:'dg'},''); }catch(e){} };
   $('dkbox').addEventListener('pointerdown',e=>kitDown($('dkbox'),e,dkHit));
   addEventListener('keydown',e=>{ if(KB.shown!=='dk'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return; const k=e.key.toLowerCase(), P=DK_P.find(p=>p[8]===k); if(!P)return;
