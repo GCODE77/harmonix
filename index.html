@@ -344,7 +344,7 @@ body.focus #focusout{display:block}
 
 /* ===== 첫 화면 · 건반 연주 ===== */
 html.hm,html.hm body{overflow:hidden;height:100%;overscroll-behavior:none}
-html.hm body>:not(#home):not(#kb):not(#tn):not(#mt):not(#gm):not(#sm):not(#vb):not(#wk):not(#dk):not(#dg):not(#ts):not(#tnpop):not(#instpop):not(#bkpop):not(#toast):not(#errbar):not(#updbar):not(script):not(style){display:none!important}
+html.hm body>:not(#home):not(#kb):not(#tn):not(#mt):not(#gm):not(#sm):not(#vb):not(#wk):not(#dk):not(#dg):not(#tp):not(#ts):not(#tnpop):not(#instpop):not(#bkpop):not(#toast):not(#errbar):not(#updbar):not(script):not(style){display:none!important}
 #home{position:fixed;inset:0;height:100vh;height:100dvh;overscroll-behavior:none;touch-action:pan-y;z-index:80;background:var(--ink);display:flex;align-items:flex-start;justify-content:center;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto}
 #home[hidden],#kb[hidden]{display:none}
 #home .hbox{width:min(760px,100%);text-align:center;margin:auto 0}
@@ -914,6 +914,31 @@ button,.btn,.hcard,label,select{touch-action:manipulation;-webkit-tap-highlight-
 select{min-height:38px}
 :focus-visible{outline:3px solid var(--gold2,#f0b95e);outline-offset:2px}
 input:focus-visible,select:focus-visible{outline-offset:1px}
+/* v163 트럼펫 연습 */
+#tp{position:fixed;inset:0;height:100vh;height:100dvh;z-index:70;background:#17130d;color:var(--paper);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#tp[hidden]{display:none}
+#tp .btn{white-space:nowrap;flex:none;min-height:40px}
+#tp .btn.on{background:var(--brass);color:#10161E;border-color:var(--brass);font-weight:700}
+#tp .btn.cta{background:var(--mint,#4fd1a5);color:#10161E;border-color:var(--mint,#4fd1a5);font-weight:800}
+.tpbar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 8px;border-bottom:1px solid var(--line);background:#211a10}
+.tpttl{font-size:16px;white-space:nowrap}
+.tpbar select{min-height:40px;border-radius:10px;background:var(--raise);color:inherit;border:1px solid var(--line);padding:4px 8px;flex:1 1 150px;min-width:130px;max-width:280px}
+.tpbar input[type=range]{flex:1 1 90px;min-width:80px;max-width:180px;accent-color:var(--brass)}
+.tpbpm{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--dim)}.tpbpm b{color:var(--paper);font-size:17px;min-width:30px;text-align:center}
+.tpsec{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:5px 8px;background:#1c160e;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.tpsec select{min-height:34px;border-radius:9px;background:var(--raise);color:inherit;border:1px solid var(--line);padding:2px 6px}
+#tpstaffwrap{flex:1;min-height:150px;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center;background:linear-gradient(180deg,#fff8ec,#f7ead2);position:relative;scrollbar-width:thin}
+#tpstaff{display:block;height:min(100%,380px);min-height:190px;flex:none}
+.tpnote{cursor:pointer}.tpnote .nh{fill:#26304a}.tpnote.cur .nh{fill:#e53935}.tpnote.cur .stem{stroke:#e53935}.tpnote.done .nh{fill:#9aa3b8}
+.tpbarhl{fill:rgba(242,184,75,.28)}
+#tpinfo{flex:none;display:flex;align-items:center;gap:14px;padding:8px 12px;background:#211a10;border-top:1px solid var(--line);flex-wrap:wrap}
+#tpnow{font-size:20px;font-weight:900;min-width:120px}#tpnow small{display:block;font-size:12px;color:var(--dim);font-weight:600}
+.tpvalves{display:flex;gap:8px;align-items:center}
+.tpv{width:44px;height:44px;border-radius:50%;border:3px solid var(--brass);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;color:var(--dim);background:#2a2113}
+.tpv.on{background:var(--brass);color:#10161E;transform:translateY(3px)}
+#tpnext{color:var(--dim);font-size:14px;font-weight:700}
+#tphint{flex:none;padding:4px 12px 8px;background:#211a10;color:var(--dim);font-size:12.5px}
+@media (max-height:520px){.tpbar,.tpsec{padding:3px 8px;gap:4px 6px}#tp .btn{min-height:34px;padding:3px 10px;font-size:13px}.tpbar select{min-height:34px}.tpv{width:36px;height:36px}#tpnow{font-size:17px}#tphint{display:none}}
 </style>
 
 <style id="uiux159">
@@ -1017,6 +1042,7 @@ button.on,[aria-pressed="true"]{box-shadow:0 0 0 2px color-mix(in srgb,var(--bra
 <button class="hcard game" id="h-tni" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg4" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ff9c80"/><stop offset="1" stop-color="#d94a36"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg4)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="26" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(10 8.6) scale(.9)"><rect x="93" y="6" width="14" height="12" rx="3" fill="#8d5a2b"/><g fill="#fff8ec" stroke-width="1.4"><circle cx="89.5" cy="9" r="2.2"/><circle cx="89.5" cy="15" r="2.2"/><circle cx="110.5" cy="9" r="2.2"/><circle cx="110.5" cy="15" r="2.2"/></g><rect x="96" y="17" width="8" height="22" fill="#8d5a2b"/><path d="M100 36C89 36 85 43 87 50C88 54 80 58 80 68C80 80 89 86 100 86C111 86 120 80 120 68C120 58 112 54 113 50C115 43 111 36 100 36Z" fill="#e3a25a"/><circle cx="100" cy="57" r="6.5" fill="#1f2742"/><rect x="90" y="72" width="20" height="4" rx="2" fill="#8d5a2b"/><g stroke="#fff8ec" stroke-width=".8"><line x1="98" y1="12" x2="98" y2="73"/><line x1="100" y1="12" x2="100" y2="73"/><line x1="102" y1="12" x2="102" y2="73"/></g></g><circle cx="140" cy="30" r="11" fill="#6ee7a0"/><path d="M134.5 30.5l4 4 7.5-8" fill="none" stroke-width="2.6"/></g></svg><span><b>악기 튜닝</b><br><small>기타·베이스·우쿨렐레 바이올린·첼로 줄 맞추기</small></span></button>
       <button class="hcard game" id="h-mt" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg5" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#8399fa"/><stop offset="1" stop-color="#3a4cbf"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg5)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="36" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M80 81L91 14h18l11 67z" fill="#e3a25a"/><path d="M88 74L96 24h8l8 50z" fill="#fff8ec" stroke-width="1.6"/><g stroke="#bfa985" stroke-width="1.2"><line x1="97" x2="103" y1="34" y2="34"/><line x1="97" x2="103" y1="42" y2="42"/><line x1="97" x2="103" y1="50" y2="50"/><line x1="97" x2="103" y1="58" y2="58"/></g><line x1="100" y1="70" x2="117" y2="25" stroke-width="2.6"/><rect x="106" y="36.5" width="10" height="7" rx="2" fill="#ffcf4a" transform="rotate(21 111 40)"/><circle cx="100" cy="70" r="3" fill="#ffcf4a"/><rect x="72" y="80" width="56" height="7" rx="3" fill="#8d5a2b"/></g><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M124 22a40 40 0 0 1 7 14" opacity=".6"/><path d="M131 15a48 48 0 0 1 9 19" opacity=".32"/></g></svg><span><b>메트로놈</b><br><small>박자·쪼개기·탭 템포로 연습 박자를 맞춰요</small></span></button>
       <button class="hcard game wide" id="h-dk" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg6" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#f66f84"/><stop offset="1" stop-color="#a92550"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg6)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="42" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M60 46V74A40 10 0 0 0 140 74V46Z" fill="#3b6fd8"/><g stroke="#fff8ec" stroke-width="2"><line x1="70" y1="52" x2="70" y2="78"/><line x1="85" y1="52" x2="85" y2="81"/><line x1="100" y1="52" x2="100" y2="81"/><line x1="115" y1="52" x2="115" y2="81"/><line x1="130" y1="52" x2="130" y2="78"/></g><path d="M60 72A40 10 0 0 0 140 72" fill="none" stroke="#c9d3e6" stroke-width="2.4"/><ellipse cx="100" cy="46" rx="40" ry="10" fill="#fff8ec"/></g><line x1="64" y1="12" x2="95" y2="41" stroke="#1f2742" stroke-width="6.4" stroke-linecap="round"/><line x1="64" y1="12" x2="95" y2="41" stroke="#f0c98e" stroke-width="3.4" stroke-linecap="round"/><line x1="136" y1="12" x2="105" y2="41" stroke="#1f2742" stroke-width="6.4" stroke-linecap="round"/><line x1="136" y1="12" x2="105" y2="41" stroke="#f0c98e" stroke-width="3.4" stroke-linecap="round"/></svg><span><b>드럼 연주</b><br><small>실제 드럼 세트를 눌러 쳐요 · 비트 · 녹음</small></span></button>
+      <button class="hcard game wide" id="h-tp" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg13" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#f2b84b"/><stop offset="1" stop-color="#b96a12"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg13)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M38 44h74l34-16v44L112 56H38z" fill="#ffd34d"/><ellipse cx="146" cy="50" rx="7" ry="22" fill="#f2b84b"/><rect x="66" y="34" width="9" height="30" rx="3" fill="#fff8ec"/><rect x="82" y="34" width="9" height="30" rx="3" fill="#fff8ec"/><rect x="98" y="34" width="9" height="30" rx="3" fill="#fff8ec"/><circle cx="70.5" cy="30" r="5" fill="#26304a"/><circle cx="86.5" cy="30" r="5" fill="#26304a"/><circle cx="102.5" cy="30" r="5" fill="#26304a"/><path d="M38 50H24" stroke-width="5"/></g><g fill="#fff" opacity=".85"><ellipse cx="164" cy="26" rx="4" ry="3" transform="rotate(-20 164 26)"/><ellipse cx="178" cy="38" rx="4" ry="3" transform="rotate(-20 178 38)"/></g></svg><span><b>트럼펫 연습</b><br><small>악보가 흘러가며 실제 트럼펫 음으로 연주해요 · 운지법 표시</small></span></button>
       <h2 class="hgrp">놀이 · 게임</h2>
       <button class="hcard game wide" id="h-vb" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg7" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#6cc7f9"/><stop offset="1" stop-color="#2775cc"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg7)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="100" cy="88" rx="36" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M94 29c-2-6 4-9 6-4c2-5 8-3 5 3" fill="#ffd34d"/><line x1="90" y1="79" x2="90" y2="85"/><line x1="101" y1="79" x2="101" y2="85"/><circle cx="96" cy="54" r="26" fill="#ffd34d"/><ellipse cx="92" cy="63" rx="15" ry="11" fill="#fff1b8" stroke="none"/><ellipse cx="83" cy="55" rx="11" ry="8" fill="#f4a93a" transform="rotate(-20 83 55)"/><circle cx="106" cy="46" r="6" fill="#fff"/><circle cx="107.5" cy="46" r="2.8" fill="#1f2742" stroke="none"/><circle cx="105" cy="57" r="3" fill="#ff9a8a" opacity=".75" stroke="none"/><path d="M120 47L134 51L120 54Z" fill="#ff8a3d"/><path d="M120 56L131 60L119 61Z" fill="#ff8a3d"/></g><g stroke="#1f2742" stroke-width="1.8"><ellipse cx="144" cy="36" rx="4.6" ry="3.5" fill="#fff" transform="rotate(-20 144 36)"/><path d="M148 35V20q6 3 7 10" fill="none"/></g></svg><span><b>노래하는 새</b><br><small>목소리 높이로 새를 날려 파이프 틈을 통과해요</small></span></button>
       <button class="hcard game wide" id="h-wk" type="button"><svg class="gscene" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg8" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#afe063"/><stop offset="1" stop-color="#47963a"/></linearGradient></defs><rect width="200" height="100" fill="url(#hg8)"/><circle cx="100" cy="50" r="42" fill="#fff" opacity=".13"/><g fill="#fff" opacity=".3"><circle cx="30" cy="24" r="3"/><circle cx="170" cy="30" r="2.2"/><circle cx="40" cy="78" r="1.8"/><circle cx="166" cy="76" r="2.6"/></g><ellipse cx="98" cy="88" rx="22" ry="4" fill="#0b1324" opacity=".22"/><g stroke="#1f2742" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M72 46q-10-6-8-17" fill="none" stroke-width="3.2"/><line x1="84" y1="57" x2="70" y2="66" stroke="#1f2742" stroke-width="7" stroke-linecap="round"/><line x1="84" y1="57" x2="70" y2="66" stroke="#f0b56a" stroke-width="3.6" stroke-linecap="round"/><line x1="79" y1="55" x2="64" y2="59" stroke="#1f2742" stroke-width="7" stroke-linecap="round"/><line x1="79" y1="55" x2="64" y2="59" stroke="#f0b56a" stroke-width="3.6" stroke-linecap="round"/><line x1="110" y1="57" x2="122" y2="67" stroke="#1f2742" stroke-width="7" stroke-linecap="round"/><line x1="110" y1="57" x2="122" y2="67" stroke="#f0b56a" stroke-width="3.6" stroke-linecap="round"/><line x1="104" y1="59" x2="114" y2="71" stroke="#1f2742" stroke-width="7" stroke-linecap="round"/><line x1="104" y1="59" x2="114" y2="71" stroke="#f0b56a" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="94" cy="50" rx="24" ry="13" fill="#f0b56a"/><circle cx="120" cy="38" r="13" fill="#f0b56a"/><ellipse cx="131" cy="42" rx="7" ry="5" fill="#fff8ec"/><circle cx="137" cy="40" r="2.4" fill="#1f2742" stroke="none"/><circle cx="122" cy="34" r="2" fill="#1f2742" stroke="none"/><path d="M112 28q-8 4-6 16q6-2 9-10z" fill="#a86a32"/><line x1="108" y1="44" x2="111" y2="51" stroke="#ff5d73" stroke-width="3"/></g><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"><line x1="38" y1="46" x2="52" y2="46"/><line x1="44" y1="55" x2="56" y2="55"/></g></svg><span><b>폴짝 산책</b><br><small>소리를 내면 강아지가 폴짝! 장애물을 넘어요</small></span></button>
@@ -1090,6 +1116,31 @@ button.on,[aria-pressed="true"]{box-shadow:0 0 0 2px color-mix(in srgb,var(--bra
     <div id="dkinfo" class="kitinfo"></div>
     <div id="dkhint" class="kithint">👆 드럼을 직접 눌러 보세요!<small>가운데는 크게, 가장자리는 작게 · 스네어 가장자리는 림샷 · 라이드 가운데는 벨 소리</small></div>
   </div>
+</div>
+<div id="tp" hidden>
+  <div class="tpbar">
+    <button class="btn homebtn" id="tphome" type="button" aria-label="처음으로">⌂</button>
+    <b class="tpttl">🎺 트럼펫 연습</b>
+    <select id="tpsong" aria-label="연습곡 고르기"></select>
+    <button class="btn cta" id="tpplay" type="button">▶ 연주 듣기</button>
+    <button class="btn" id="tpstop" type="button">⏹ 멈추기</button>
+  </div>
+  <div class="tpsec">
+    <span class="tpbpm">템포 <b id="tpbpmv">80</b> BPM</span>
+    <input id="tpbpm" type="range" min="40" max="140" value="80" aria-label="템포">
+    <label>시작 마디 <select id="tpfrom" aria-label="시작 마디"></select></label>
+    <label>끝 마디 <select id="tpto" aria-label="끝 마디"></select></label>
+    <button class="btn on" id="tploop" type="button">🔁 구간 반복</button>
+    <button class="btn on" id="tpmetro" type="button">🔔 메트로놈</button>
+    <button class="btn on" id="tpcount" type="button">4박 세고 시작</button>
+  </div>
+  <div id="tpstaffwrap" aria-label="트럼펫 악보"><svg id="tpstaff" role="img" aria-label="악보"></svg></div>
+  <div id="tpinfo">
+    <div id="tpnow">준비<small>▶ 연주 듣기를 누르세요</small></div>
+    <div class="tpvalves" aria-label="밸브 운지법"><span class="tpv" id="tpv1">1</span><span class="tpv" id="tpv2">2</span><span class="tpv" id="tpv3">3</span></div>
+    <div id="tpnext"></div>
+  </div>
+  <div id="tphint">악보는 B♭ 트럼펫 운지 기준이에요(실제 소리는 한 음 낮게 나요) · 음표를 누르면 그 음만 들어볼 수 있어요 · 연주 중 악보가 따라 움직여 다음 마디가 계속 보여요</div>
 </div>
 <div id="dg" hidden>
   <div class="dkbar">
@@ -1372,7 +1423,7 @@ window.onerror=function(msg,src,ln){
    예) const SCAN_ENDPOINT = "https://konti-scan.내계정.workers.dev";
 */
 const SCAN_ENDPOINT = "";
-const APP_VER = "161";
+const APP_VER = "163";
 /* file:// 나 content:// 로 열면 브라우저가 외부 호출을 막는다(CORS). 미리 알려준다. */
 const LOCAL_FILE = !/^https?:$/.test(location.protocol);
 /* Claude 앱처럼 iframe 안에서 실행 중이면 키 없이도 인식이 통한다. */
@@ -11433,16 +11484,18 @@ try{
 setTimeout(updCheck,4000);
 setInterval(updCheck,5*60*1000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden)updCheck(); });
-const LAST_CARD={score:'h-score',kb:'h-kb',tn:'h-tn',mt:'h-mt',ts:'h-ts',sm:'h-sm',vb:'h-vb',wk:'h-wk',gm:'h-gm',dk:'h-dk',dg:'h-dg'};
+const LAST_CARD={score:'h-score',kb:'h-kb',tn:'h-tn',mt:'h-mt',ts:'h-ts',sm:'h-sm',vb:'h-vb',wk:'h-wk',gm:'h-gm',dk:'h-dk',dg:'h-dg',tp:'h-tp'};
 function markLast(){ try{ const w=localStorage.getItem('konti:last'); document.querySelectorAll('#home .hcard.last').forEach(e=>e.classList.remove('last')); const el=w&&LAST_CARD[w]&&document.getElementById(LAST_CARD[w]); if(el)el.classList.add('last'); }catch(e){} }
 function showScreen(which){
   if(which!=='home'){ try{ localStorage.setItem('konti:last',which); }catch(e){} }
   else setTimeout(markLast,0);
   if(which!=='home')fsAuto();
   if(which!=='ts'){ try{ $('tsaudio').pause(); }catch(e){} try{ if(TS.busy)TS.cancel=true; }catch(e){} }   /* v158: 곡 받아쓰기를 떠나면 소리는 멈추고 계산 중이던 일은 취소 */
-  wakeSet(['kb','tn','mt','gm','sm','vb','wk','dk','dg'].includes(which));   // 연주·튜닝·박자 연습 중에는 화면이 꺼지지 않게
-  document.documentElement.classList.toggle('hm',which!=='score'); KB.shown=which; $('home').hidden=which!=='home'; $('kb').hidden=which!=='kb'; $('tn').hidden=which!=='tn'; $('mt').hidden=which!=='mt'; $('gm').hidden=which!=='gm'; $('sm').hidden=which!=='sm'; $('vb').hidden=which!=='vb'; $('wk').hidden=which!=='wk'; $('dk').hidden=which!=='dk'; $('dg').hidden=which!=='dg'; if($('ts'))$('ts').hidden=which!=='ts';
+  wakeSet(['kb','tn','mt','gm','sm','vb','wk','dk','dg','tp'].includes(which));   // 연주·튜닝·박자 연습 중에는 화면이 꺼지지 않게
+  document.documentElement.classList.toggle('hm',which!=='score'); KB.shown=which; $('home').hidden=which!=='home'; $('kb').hidden=which!=='kb'; $('tn').hidden=which!=='tn'; $('mt').hidden=which!=='mt'; $('gm').hidden=which!=='gm'; $('sm').hidden=which!=='sm'; $('vb').hidden=which!=='vb'; $('wk').hidden=which!=='wk'; $('dk').hidden=which!=='dk'; $('dg').hidden=which!=='dg'; if($('tp'))$('tp').hidden=which!=='tp'; if($('ts'))$('ts').hidden=which!=='ts';
   if(which!=='dk'&&typeof dkLeave==='function')dkLeave();
+  if(which!=='tp'&&typeof tpLeave==='function')tpLeave();
+  if(which==='tp'&&typeof tpEnter==='function')tpEnter();
   if(which==='dk'&&typeof dkEnter==='function')dkEnter();
   if(which!=='dg'&&typeof dgStop==='function'){ dgStop(); if(typeof DG!=='undefined'&&DG.lockTry){ DG.lockTry=0; try{ if(!document.fullscreenElement||which==='home')screen.orientation.unlock(); }catch(e){} } }
   if(which==='dg'&&typeof dgEnter==='function')dgEnter();
@@ -15157,6 +15210,182 @@ function tsOpenScore(){
   // 화면에 파일을 끌어 놓아도 된다(PC)
   const box=$('ts'); box.addEventListener('dragover',e=>{ e.preventDefault(); }); box.addEventListener('drop',e=>{ e.preventDefault(); const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; if(f)tsSetFile(f); });
 })();
+/* ============ 🎺 트럼펫 연습 (v163) ============
+   악보가 실시간으로 스크롤되며 다음 마디가 계속 보이고, 현재 음표·마디가
+   하이라이트되고, B♭ 트럼펫 운지법(밸브 1·2·3)이 함께 표시된다.
+   음표는 운지 기준(적힌 음)으로 적고, 실제 소리는 장2도 낮게 낸다. */
+const TP_SONGS=[
+ {name:'도레미 스케일 (한 옥타브)',bpm:72,notes:[[60,1],[62,1],[64,1],[65,1],[67,1],[69,1],[71,1],[72,1],[72,1],[71,1],[69,1],[67,1],[65,1],[64,1],[62,1],[60,2],[0,2]]},
+ {name:'긴 음 연습 (롱톤)',bpm:60,notes:[[60,4],[64,4],[67,4],[72,4],[67,4],[64,4],[60,4]]},
+ {name:'반짝반짝 작은별',bpm:84,notes:[[60,1],[60,1],[67,1],[67,1],[69,1],[69,1],[67,2],[65,1],[65,1],[64,1],[64,1],[62,1],[62,1],[60,2],[0,2],[67,1],[67,1],[65,1],[65,1],[64,1],[64,1],[62,2],[0,2],[67,1],[67,1],[65,1],[65,1],[64,1],[64,1],[62,2],[0,2],[60,1],[60,1],[67,1],[67,1],[69,1],[69,1],[67,2],[65,1],[65,1],[64,1],[64,1],[62,1],[62,1],[60,2],[0,2]]},
+ {name:'비행기',bpm:96,notes:[[64,1],[62,1],[60,1],[62,1],[64,1],[64,1],[64,2],[62,1],[62,1],[62,2],[64,1],[67,1],[67,2],[64,1],[62,1],[60,1],[62,1],[64,1],[64,1],[64,1],[64,1],[62,1],[62,1],[64,1],[62,1],[60,4]]},
+ {name:'환희의 송가',bpm:88,notes:[[64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[64,1.5],[62,.5],[62,2],[64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[62,1.5],[60,.5],[60,2]]},
+ {name:'학교종',bpm:92,notes:[[67,1],[69,1],[67,1],[69,1],[67,1],[64,1],[67,2],[64,1],[64,1],[62,2],[64,1],[65,1],[67,1],[64,1],[62,1],[64,1],[60,2],[0,2]]},
+ {name:'아르페지오 연습',bpm:76,notes:[[60,1],[64,1],[67,1],[72,1],[67,1],[64,1],[60,1],[64,1],[67,2],[72,2],[76,1],[72,1],[67,1],[64,1],[60,4]]}
+];
+/* 적힌 음(운지 기준) -> 밸브 조합. 0=안 누름 */
+const TP_VALVES={54:'123',55:'13',56:'23',57:'12',58:'1',59:'2',60:'',61:'123',62:'13',63:'23',64:'12',65:'1',66:'2',67:'',68:'23',69:'12',70:'1',71:'2',72:'',73:'12',74:'1',75:'2',76:'',77:'1',78:'2',79:'',80:'23',81:'12',82:'1',83:'2',84:''};
+const TP_KO=['도','도♯','레','레♯','미','파','파♯','솔','솔♯','라','라♯','시'];
+const TP_LETTER=[0,0,1,1,2,3,3,4,4,5,5,6]; /* 음이름 -> 오선 자리(도=0) */
+const TP={song:0,notes:[],bars:0,playing:false,timer:0,raf:0,startAt:0,spb:.75,fromBeat:0,toBeat:0,schedIdx:0,metroIdx:0,countIn:0,cur:-1};
+function tpBuild(){
+  const s=TP_SONGS[TP.song]; let beat=0;
+  TP.notes=s.notes.map(([m,d])=>{ const n={m,d,beat,bar:Math.floor(beat/4)}; beat+=d; return n; });
+  TP.totalBeats=beat; TP.bars=Math.ceil(beat/4);
+  const from=$('tpfrom'),to=$('tpto');
+  from.innerHTML=''; to.innerHTML='';
+  for(let i=0;i<TP.bars;i++){ from.add(new Option((i+1)+'마디',i)); to.add(new Option((i+1)+'마디',i)); }
+  from.value=0; to.value=TP.bars-1;
+  $('tpbpm').value=s.bpm; $('tpbpmv').textContent=s.bpm;
+  tpRender(); tpShowNote(-1);
+  /* 실제 트럼펫 샘플 미리 받기(실제 소리 = 적힌 음 -2) */
+  try{ const seen=new Set(); for(const n of TP.notes){ if(!n.m)continue; const sm=n.m-2,k=sm%12+'|'+(Math.floor(sm/12)-1);
+    if(!seen.has(k)){ seen.add(k); warmSample('trumpet',((sm%12)+12)%12,Math.floor(sm/12)-1); } } }catch(e){}
+}
+function tpY(m){ /* 오선 y: 미(E4,64) 아래줄 기준, 한 자리=9px */
+  const step=(Math.floor(m/12)-1)*7+TP_LETTER[((m%12)+12)%12]; /* C4=28 */
+  const e4=30; return 92-(step-e4)*9;
+}
+function tpRender(){
+  const svg=$('tpstaff'); const NS='http://www.w3.org/2000/svg';
+  const beatW=52, x0=86;
+  const width=x0+TP.totalBeats*beatW+60;
+  svg.setAttribute('viewBox','0 0 '+width+' 190'); svg.setAttribute('width',width);
+  svg.innerHTML='';
+  const mk=(tag,attrs,parent)=>{ const e=document.createElementNS(NS,tag);
+    for(const k in attrs)e.setAttribute(k,attrs[k]); (parent||svg).appendChild(e); return e; };
+  /* 현재 마디 하이라이트 */
+  TP.barRect=mk('rect',{class:'tpbarhl',x:x0,y:26,width:beatW*4,height:118,rx:8,visibility:'hidden'});
+  /* 오선 */
+  for(let i=0;i<5;i++) mk('line',{x1:16,x2:width-24,y1:92-i*18,y2:92-i*18,stroke:'#8a7a5c','stroke-width':1.4});
+  const clef=mk('text',{x:22,y:104,'font-size':64,fill:'#26304a'}); clef.textContent='𝄞';
+  const sig=mk('text',{x:60,y:52,'font-size':15,fill:'#26304a','font-weight':700}); sig.textContent='4/4';
+  /* 마디선 + 마디 번호 */
+  for(let b=0;b<=TP.bars;b++){ const x=x0+b*4*beatW;
+    mk('line',{x1:x,x2:x,y1:20,y2:92,stroke:'#8a7a5c','stroke-width':b===TP.bars?3:1.4});
+    if(b<TP.bars){ const t=mk('text',{x:x+4,y:16,'font-size':12,fill:'#8a7a5c','font-weight':700}); t.textContent=b+1; } }
+  TP.noteEls=TP.notes.map((n,i)=>{
+    const x=x0+n.beat*beatW+beatW*.32; n.x=x;
+    const g=mk('g',{class:'tpnote','data-i':i});
+    if(!n.m){ const r=mk('rect',{x:x-7,y:56,width:14,height:5,fill:'#26304a',class:'nh'},g); return g; }
+    const y=tpY(n.m);
+    /* 덧줄 */
+    for(let ly=110;ly<=y+4;ly+=18) if(ly>92) mk('line',{x1:x-15,x2:x+15,y1:ly,y2:ly,stroke:'#26304a','stroke-width':1.8},g);
+    for(let ly=2;ly>=y-4;ly-=18) if(ly<20) mk('line',{x1:x-15,x2:x+15,y1:ly,y2:ly,stroke:'#26304a','stroke-width':1.8},g);
+    const acc=((n.m%12)+12)%12;
+    if([1,3,6,8,10].includes(acc)){ const t=mk('text',{x:x-24,y:y+6,'font-size':20,fill:'#26304a'},g); t.textContent='♯'; }
+    const head=mk('ellipse',{cx:x,cy:y,rx:10,ry:7.4,class:'nh',transform:'rotate(-18 '+x+' '+y+')'},g);
+    if(n.d>=2){ head.setAttribute('fill','#fff8ec'); head.setAttribute('stroke','#26304a'); head.setAttribute('stroke-width','2.4'); }
+    const up=y>=56;
+    mk('line',{x1:up?x+9:x-9,x2:up?x+9:x-9,y1:y,y2:up?y-46:y+46,stroke:'#26304a','stroke-width':2.2,class:'stem'},g);
+    if(n.d===1.5){ mk('circle',{cx:x+18,cy:y-4,r:2.6,fill:'#26304a'},g); }
+    if(n.d<1){ const t=mk('text',{x:up?x+9:x-16,y:up?y-40:y+52,'font-size':26,fill:'#26304a'},g); t.textContent='♪'; }
+    const nm=mk('text',{x:x,y:132,'font-size':13,fill:'#6b5d43','text-anchor':'middle','font-weight':700},g);
+    nm.textContent=TP_KO[acc];
+    const v=TP_VALVES[n.m]||'';
+    const vt=mk('text',{x:x,y:152,'font-size':12,fill:'#a0522d','text-anchor':'middle','font-weight':800},g);
+    vt.textContent=v?v.split('').join('·'):'열림';
+    g.addEventListener('click',()=>{ if(TP.playing)return; tpShowNote(i); tpHear(n); });
+    return g;
+  });
+  TP.playhead=mk('line',{x1:x0,x2:x0,y1:14,y2:160,stroke:'#e53935','stroke-width':2.4,opacity:0});
+  $('tpstaffwrap').scrollLeft=0;
+}
+function tpHear(n){
+  if(!n.m)return; const ctx=AC(); if(!ctx)return;
+  setReverb(['brass']); voice(ctx,'brass',n.m-2,ctx.currentTime+.02,Math.max(.5,n.d*60/+$('tpbpm').value),.5);
+}
+function tpShowNote(i){
+  TP.cur=i;
+  (TP.noteEls||[]).forEach((g,j)=>{ g.classList.toggle('cur',j===i); g.classList.toggle('done',i>=0&&j<i); });
+  const n=TP.notes[i];
+  if(!n){ $('tpnow').innerHTML='준비<small>▶ 연주 듣기를 누르세요</small>';
+    [1,2,3].forEach(v=>$('tpv'+v).classList.remove('on')); $('tpnext').textContent=''; return; }
+  if(!n.m){ $('tpnow').innerHTML='쉼표<small>'+(n.bar+1)+'마디</small>'; }
+  else{ const acc=((n.m%12)+12)%12, v=TP_VALVES[n.m]||'';
+    $('tpnow').innerHTML=TP_KO[acc]+'<small>'+(n.bar+1)+'마디 · 밸브 '+(v?v.split('').join('·'):'안 누름(열림)')+'</small>';
+    [1,2,3].forEach(x=>$('tpv'+x).classList.toggle('on',v.includes(String(x))));
+  }
+  const nx=TP.notes.slice(i+1).find(x=>x.m);
+  $('tpnext').textContent=nx?('다음: '+TP_KO[((nx.m%12)+12)%12]+' ('+((TP_VALVES[nx.m]||'').split('').join('·')||'열림')+')'):'';
+  if(TP.barRect){ TP.barRect.setAttribute('x',86+n.bar*4*52); TP.barRect.setAttribute('visibility','visible'); }
+}
+function tpStop(){
+  TP.playing=false; clearInterval(TP.timer); cancelAnimationFrame(TP.raf);
+  if(TP.playhead)TP.playhead.setAttribute('opacity',0);
+  $('tpplay').textContent='▶ 연주 듣기'; tpShowNote(-1);
+  if(TP.barRect)TP.barRect.setAttribute('visibility','hidden');
+}
+function tpPlay(){
+  if(TP.playing){ tpStop(); return; }
+  const ctx=AC(); if(!ctx)return; setReverb(['brass']);
+  const bpm=+$('tpbpm').value; TP.spb=60/bpm;
+  const fromBar=Math.min(+$('tpfrom').value,+$('tpto').value), toBar=Math.max(+$('tpfrom').value,+$('tpto').value);
+  TP.fromBeat=fromBar*4; TP.toBeat=Math.min(TP.totalBeats,(toBar+1)*4);
+  TP.countIn=$('tpcount').classList.contains('on')?4:0;
+  TP.playing=true; $('tpplay').textContent='⏸ 멈추기';
+  TP.startAt=ctx.currentTime+.15+TP.countIn*TP.spb;
+  TP.schedIdx=TP.notes.findIndex(n=>n.beat>=TP.fromBeat);
+  if(TP.schedIdx<0)TP.schedIdx=TP.notes.length;
+  TP.metroIdx=-TP.countIn;
+  const tick=()=>{
+    if(!TP.playing)return;
+    const ahead=ctx.currentTime+.35;
+    /* 메트로놈 + 카운트인 */
+    while(TP.metroIdx*TP.spb+TP.startAt<ahead){
+      const beat=TP.fromBeat+TP.metroIdx, t=TP.startAt+TP.metroIdx*TP.spb;
+      if(beat<TP.toBeat&&$('tpmetro').classList.contains('on')&&t>=ctx.currentTime-.05)
+        click(ctx,Math.max(t,ctx.currentTime+.01),((beat%4)+4)%4===0);
+      TP.metroIdx++;
+      if(TP.fromBeat+TP.metroIdx>TP.toBeat+8)break;
+    }
+    /* 음표 예약 */
+    while(TP.schedIdx<TP.notes.length){
+      const n=TP.notes[TP.schedIdx];
+      if(n.beat>=TP.toBeat)break;
+      const t=TP.startAt+(n.beat-TP.fromBeat)*TP.spb;
+      if(t>ahead)break;
+      if(n.m)voice(ctx,'brass',n.m-2,Math.max(t,ctx.currentTime+.01),Math.max(.16,n.d*TP.spb*.94),.52);
+      TP.schedIdx++;
+    }
+  };
+  tick(); TP.timer=setInterval(tick,90);
+  const frame=()=>{
+    if(!TP.playing)return;
+    const now=ctx.currentTime;
+    const beat=TP.fromBeat+(now-TP.startAt)/TP.spb;
+    if(now<TP.startAt){ const left=Math.ceil((TP.startAt-now)/TP.spb);
+      $('tpnow').innerHTML=left+'<small>박 세는 중… 준비하세요</small>'; }
+    else if(beat>=TP.toBeat){
+      if($('tploop').classList.contains('on')){ tpStop(); tpPlay(); return; }
+      tpStop(); toast('연주 끝! 잘했어요 🎺'); return;
+    }else{
+      const i=TP.notes.findIndex(n=>beat>=n.beat&&beat<n.beat+n.d);
+      if(i>=0&&i!==TP.cur)tpShowNote(i);
+      const x=86+beat*52+52*.32;
+      if(TP.playhead){ TP.playhead.setAttribute('x1',x); TP.playhead.setAttribute('x2',x); TP.playhead.setAttribute('opacity',.85); }
+      const wrap=$('tpstaffwrap');
+      const target=x-wrap.clientWidth*.32;
+      if(Math.abs(wrap.scrollLeft-target)>4)wrap.scrollLeft+=(target-wrap.scrollLeft)*.12;
+    }
+    TP.raf=requestAnimationFrame(frame);
+  };
+  TP.raf=requestAnimationFrame(frame);
+}
+function tpEnter(){ if(!TP.notes.length)tpBuild(); }
+function tpLeave(){ if(TP.playing)tpStop(); }
+(function tpInit(){
+  const sel=$('tpsong');
+  TP_SONGS.forEach((s,i)=>sel.add(new Option(s.name,i)));
+  sel.onchange=()=>{ tpStop(); TP.song=+sel.value; tpBuild(); };
+  $('tpbpm').oninput=e=>{ $('tpbpmv').textContent=e.target.value; };
+  $('tpplay').onclick=tpPlay;
+  $('tpstop').onclick=()=>{ tpStop(); $('tpstaffwrap').scrollLeft=0; };
+  ['tploop','tpmetro','tpcount'].forEach(id=>{ $(id).onclick=()=>$(id).classList.toggle('on'); });
+  $('tphome').onclick=()=>{ tpStop(); if(history.state&&history.state.v)history.back(); else goHome(); };
+  $('h-tp').onclick=()=>{ showScreen('tp'); try{ history.pushState({v:'tp'},''); }catch(e){} };
+})();
+
 </script>
 
 <div id="ixbusy" role="status" aria-live="polite"><div class="box"><span class="spin"></span><span id="ixbusytext">여는 중…</span></div></div>
